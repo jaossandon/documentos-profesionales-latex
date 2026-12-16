@@ -26,7 +26,7 @@ Ordenado por área y tema. Dentro de cada tema, los documentos se separan por ti
 ## Estructura
 
 ```text
-documentos-latex/
+documentos-profesionales-latex/
 ├── latexmkrc                  configuración de compilación del repo
 ├── estilo/                    paquetes y tema propios + logo
 │   ├── profejorge.sty
