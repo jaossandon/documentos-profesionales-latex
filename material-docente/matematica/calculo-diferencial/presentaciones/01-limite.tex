@@ -1,0 +1,1151 @@
+% ============================================================
+%  Bootcamp de Cálculo Diferencial - Clase 1
+%  ¿Qué es un límite? (idea intuitiva)
+%  El profe Jorge - Prof. Jorge Álvarez Ossandón
+% ============================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{profejorge}
+
+\objetivo{Comprender la idea de límite, estimarlo con tablas y gráficos, y demostrarlo con la definición formal.}
+\pie{Bootcamp de Cálculo Diferencial · Clase 1: ¿Qué es un límite?}
+
+\title{¿Qué es un límite?}
+\subtitle{Bootcamp de Cálculo Diferencial - Clase 1}
+\author{Prof. Jorge Álvarez Ossandón}
+\date{}
+\begin{document}
+
+% ============================================================
+% PORTADA
+% ============================================================
+\begin{frame}[plain]
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{logoprofejorge.png}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      {\color{turquesa}\large Bootcamp de Cálculo Diferencial}
+
+      \vspace{0.3cm}
+      {\color{verdeosc}\LARGE\textbf{Clase 1: ¿Qué es un límite?}}
+
+      \vspace{0.3cm}
+      {\large La idea intuitiva}
+
+      \vspace{0.3cm}
+      {\color{lima}\rule{6cm}{1.5pt}}
+
+      \vspace{0.3cm}
+      {\color{gris}Prof. Jorge Álvarez Ossandón}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% AL TERMINAR ESTA CLASE PODRÁS
+% ============================================================
+\begin{frame}{Al terminar esta clase podrás...}
+  \begin{itemize}
+    \setlength{\itemsep}{6pt}
+    \item<2-> Explicar con tus palabras qué significa que $f(x)$ \textbf{se acerque} a un valor.
+    \item<3-> \textbf{Estimar} un límite con una tabla de valores.
+    \item<4-> \textbf{Leer} límites y límites laterales en un gráfico.
+    \item<5-> Reconocer las tres situaciones en que un límite \textbf{no existe}.
+    \item<5-> \textbf{Deducir} la definición formal ($\varepsilon$-$\delta$) y \textbf{demostrar} límites con ella.
+  \end{itemize}
+  \vspace{0.3cm}
+  \uncover<6->{
+    \begin{recuerda}
+      Para esta clase solo necesitas saber evaluar funciones y leer un gráfico en el plano cartesiano. Nada de fórmulas nuevas: puro razonamiento.
+    \end{recuerda}
+  }
+\end{frame}
+
+% ============================================================
+% RUTA DE LA CLASE
+% ============================================================
+\begin{frame}{Ruta de la clase}
+  \centering
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{c l c}
+    \toprule
+    \textbf{Parte} & \textbf{Tema} & \textbf{Tiempo aprox.}\\
+    \midrule
+    1 & ¿Por qué necesitamos el límite? & 4 min\\
+    2 & Acercarse con tablas y gráficos & 5 min\\
+    3 & Notación y límites laterales & 6 min\\
+    4 & ¿Cuándo NO existe el límite? & 5 min\\
+    5 & Definición formal ($\varepsilon$-$\delta$) y demostraciones & 15 min\\
+    6 & Actividades: selección múltiple y desarrollo & 10 min\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4cm}
+  \nota{Ten a mano lápiz, cuaderno y calculadora: en la parte 6 resolvemos juntos.}
+\end{frame}
+
+% ============================================================
+% PARTE 1: CONECTA CON LA VIDA REAL
+% ============================================================
+\begin{frame}{Parte 1: ¿Por qué necesitamos el límite?}
+  \begin{conecta}
+    El velocímetro de un auto marca \textbf{80 km/h} en un instante. Pero en un instante el auto no recorre distancia ni pasa tiempo: ¡sería $0/0$! Para obtener ese número miramos intervalos de tiempo \textbf{cada vez más pequeños} y vemos a qué valor se \textbf{acerca} la velocidad. Esa idea de ``acercarse'' es el \textbf{límite}, y es la base de la derivada.
+  \end{conecta}
+  \vspace{0.1cm}
+  \centering
+  \begin{tikzpicture}
+    \draw[gris,line width=1pt,-{Stealth}] (0,0) -- (11,0) node[right,font=\small]{tiempo};
+    \fill[verdeosc] (0,0) circle (2.5pt) node[above,font=\small]{instante};
+    \uncover<2->{\draw[azul,line width=4pt] (0,-0.45) -- (8,-0.45) node[right,font=\small,text=verdeosc]{$\Delta t=1$ s};}
+    \uncover<3->{\draw[turquesa,line width=4pt] (0,-0.9) -- (3,-0.9) node[right,font=\small,text=verdeosc]{$\Delta t=0{,}1$ s};}
+    \uncover<4->{\draw[lima,line width=4pt] (0,-1.35) -- (0.9,-1.35) node[right,font=\small,text=verdeosc]{$\Delta t=0{,}01$ s};}
+    \uncover<5->{\draw[verdeosc,line width=4pt] (0,-1.8) -- (0.15,-1.8) node[right,font=\small,text=verdeosc]{$\Delta t\to 0$: la velocidad \textbf{en el instante}};}
+  \end{tikzpicture}
+\end{frame}
+
+% ============================================================
+% PARTE 1: EL PROBLEMA 0/0
+% ============================================================
+\begin{frame}{Un problema que parece imposible}
+  \begin{center}
+    {\large ¿Cuánto vale $\displaystyle f(x)=\frac{x^2-1}{x-1}$ en $x=1$?}
+  \end{center}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \uncover<2->{
+        \paso{Intentemos reemplazar $x=1$:}
+        \[
+          f(1)=\frac{1^2-1}{1-1}=\frac{0}{0}
+        \]
+        \vspace{-4pt}
+      }
+      \uncover<3->{
+        \begin{recuerda}
+          Dividir por cero \textbf{no está definido}: $x=1$ no está en el dominio de $f$.
+        \end{recuerda}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \uncover<4->{
+        \begin{ojo}
+          $0/0$ \textbf{no} es $0$ ni $1$: es una \textbf{indeterminación}. Hay que investigar más.
+        \end{ojo}
+      }
+      \uncover<5->{
+        \begin{ideaclave}
+          No podemos llegar a $x=1$, pero sí \textbf{acercarnos}: ¿qué pasa con $f(x)$?
+        \end{ideaclave}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PARTE 2: TABLA DE VALORES
+% ============================================================
+\begin{frame}{Parte 2: Acerquémonos con una tabla de valores}
+  \begin{columns}[t]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \paso{Por la izquierda} \nota{($x<1$)}
+
+      \vspace{0.1cm}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c}
+        $x$ & $f(x)$\\\hline
+        \uncover<2->{\cizq{$0{,}9$}} & \uncover<2->{$1{,}9$}\\
+        \uncover<3->{\cizq{$0{,}99$}} & \uncover<3->{$1{,}99$}\\
+        \uncover<4->{\cizq{$0{,}999$}} & \uncover<4->{$1{,}999$}\\
+        \uncover<5->{\cizq{$0{,}9999$}} & \uncover<5->{$1{,}9999$}\\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \paso{Por la derecha} \nota{($x>1$)}
+
+      \vspace{0.1cm}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{c|c}
+        $x$ & $f(x)$\\\hline
+        \uncover<6->{\cder{$1{,}1$}} & \uncover<6->{$2{,}1$}\\
+        \uncover<7->{\cder{$1{,}01$}} & \uncover<7->{$2{,}01$}\\
+        \uncover<8->{\cder{$1{,}001$}} & \uncover<8->{$2{,}001$}\\
+        \uncover<9->{\cder{$1{,}0001$}} & \uncover<9->{$2{,}0001$}\\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \uncover<2->{
+        \nota{Cómo se calcula cada fila (ejemplo con $x=0{,}9$):}
+        \[
+          \begin{aligned}
+            f(0{,}9)&=\frac{0{,}81-1}{0{,}9-1}\\[2pt]
+                    &=\frac{-0{,}19}{-0{,}1}=1{,}9
+          \end{aligned}
+        \]
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \uncover<10->{
+    \begin{ideaclave}
+      Por \textbf{ambos lados}, mientras más cerca está $x$ de $1$, más cerca está $f(x)$ de \resultado{2}. Nunca usamos $x=1$: solo valores cercanos.
+    \end{ideaclave}
+  }
+\end{frame}
+
+% ============================================================
+% PARTE 2: GRÁFICO
+% ============================================================
+\begin{frame}{Ahora veámoslo en el gráfico}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=7.4cm, height=6cm,
+            xmin=-0.5, xmax=2.6, ymin=-0.3, ymax=3.6,
+            xtick={1}, ytick={2}]
+          \addplot[turquesa, line width=1.6pt, domain=-0.5:2.4] {x+1};
+          \only<6->{
+            \addplot[gris, dashed] coordinates {(1,0) (1,2)};
+            \addplot[gris, dashed] coordinates {(0,2) (1,2)};
+          }
+          \only<2>{\node[izq] at (axis cs:0.3,1.3) {};}
+          \only<3>{\node[izq] at (axis cs:0.6,1.6) {};}
+          \only<4>{\node[izq] at (axis cs:0.85,1.85) {};}
+          \only<5->{\node[izq] at (axis cs:0.95,1.95) {};}
+          \only<3>{\node[der] at (axis cs:1.7,2.7) {};}
+          \only<4>{\node[der] at (axis cs:1.4,2.4) {};}
+          \only<5->{\node[der] at (axis cs:1.05,2.05) {};}
+          \node[hueco] at (axis cs:1,2) {};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \item Si $x\neq 1$, $f(x)=x+1$: la gráfica es una recta con un \textbf{hueco} en $(1,2)$.
+        \item<2-> \cizq{Punto azul}: se acerca por la izquierda.
+        \item<3-> \cder{Punto verde}: se acerca por la derecha.
+        \item<6-> Las dos alturas se acercan a $y=2$.
+      \end{itemize}
+      \uncover<7->{
+        \[
+          \lim_{x\to 1}\frac{x^2-1}{x-1}=2
+        \]
+      }
+      \uncover<8->{\nota{¿Por qué es una recta? En la clase 3 veremos que $x^2-1=(x-1)(x+1)$.}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PARTE 3: DEFINICIÓN INTUITIVA
+% ============================================================
+\begin{frame}{Parte 3: La idea de límite}
+  \begin{definicion}
+    Decimos que el \textbf{límite} de $f(x)$ cuando $x$ tiende a $a$ es $L$ si los valores de $f(x)$ se acercan tanto como queramos a $L$, cuando tomamos $x$ suficientemente cerca de $a$ (pero distinto de $a$).
+  \end{definicion}
+  \vspace{0.1cm}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \centering
+      {\Huge $\displaystyle\lim_{x\to \alert<2>{a}}\ \alert<3>{f(x)}\ =\ \alert<4>{L}$}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{formula}
+        \uncover<2->{$\lim$: abreviatura de ``límite''.\\}%
+        \uncover<2->{$x\to a$: $x$ \textbf{se acerca} a $a$ (se lee ``$x$ tiende a $a$'').\\}%
+        \uncover<3->{$f(x)$: la función que estudiamos.\\}%
+        \uncover<4->{$L$: el número al que se acerca $f(x)$.\\}%
+        \uncover<5->{\textbf{Se lee:} ``el límite de $f(x)$ cuando $x$ tiende a $a$ es $L$''.}
+      \end{formula}
+    \end{column}
+  \end{columns}
+  \uncover<6->{
+    \nota{``Tanto como queramos'': si alguien pide que $f(x)$ esté a menos de $0{,}001$ de $L$, podemos lograrlo acercando $x$ a $a$. En la parte 5 lo haremos formal.}
+  }
+\end{frame}
+
+% ============================================================
+% PARTE 3: EL LÍMITE NO DEPENDE DE f(a)
+% ============================================================
+\begin{frame}{Lo que pasa en $x=a$ no importa}
+  \centering
+  \begin{tikzpicture}[scale=0.66]
+    \foreach \k/\titulo in {0/{$f(a)$ no existe},1/{$f(a)\neq L$},2/{$f(a)=L$}}{
+      \begin{scope}[xshift=\k*4.6cm]
+        \uncover<\the\numexpr\k+1\relax->{
+          \draw[-{Stealth},verdeosc] (-0.2,0) -- (3.6,0) node[right]{\small $x$};
+          \draw[-{Stealth},verdeosc] (0,-0.2) -- (0,3.2) node[above]{\small $y$};
+          \draw[turquesa,line width=1.4pt] plot[smooth,domain=0.2:3.4] (\x,{0.6+0.25*(\x-1)^2+0.3*\x});
+          \draw[gris,dashed] (1.8,0) node[below,verdeosc]{\small $a$} -- (1.8,1.3);
+          \draw[gris,dashed] (0,1.3) node[left,verdeosc]{\small $L$} -- (1.8,1.3);
+          \node[hueco] at (1.8,1.3) {};
+          \node[verdeosc,font=\small\bfseries] at (1.7,-0.7) {\titulo};
+        }
+      \end{scope}
+    }
+    \uncover<2->{\node[lleno] at (4.6+1.8,2.6) {};}
+    \uncover<3->{\node[lleno] at (9.2+1.8,1.3) {};}
+  \end{tikzpicture}
+
+  \uncover<4->{En los tres casos: \resultado{\lim_{x\to a}f(x)=L}}
+
+  \uncover<5->{
+    \begin{ojo}
+      Confundir el límite con $f(a)$. El límite mira \textbf{cerca} de $a$, nunca \textbf{en} $a$. Pueden coincidir (tercer gráfico), pero no siempre.
+    \end{ojo}
+  }
+\end{frame}
+
+% ============================================================
+% PARTE 3: LÍMITES LATERALES
+% ============================================================
+\begin{frame}{Límites laterales: acercarse por un solo lado}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{formula}
+        $\displaystyle\lim_{x\to a^{-}}f(x)$: límite por la \cizq{\textbf{izquierda}}. El signo $-$ indica valores \textbf{menores} que $a$.\\[3pt]
+        \uncover<2->{$\displaystyle\lim_{x\to a^{+}}f(x)$: límite por la \cder{\textbf{derecha}}. El signo $+$ indica valores \textbf{mayores} que $a$.}
+      \end{formula}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[verdeosc,-{Stealth}] (-0.2,0) -- (5.2,0) node[right]{$x$};
+        \fill[verdeosc] (2.5,0) circle (2.5pt) node[below=4pt]{$a$};
+        \foreach \t/\c in {1.0/0.35,1.6/0.55,2.0/0.75,2.3/0.95}{\fill[azul,opacity=\c] (\t,0) circle (2pt);}
+        \draw[azul,-{Stealth[length=3mm]},line width=2pt] (0.2,0.4) -- (2.3,0.4);
+        \node[azul,font=\small] at (1.2,0.8) {$a^{-}$};
+        \uncover<2->{
+          \foreach \t/\c in {4.0/0.35,3.4/0.55,3.0/0.75,2.7/0.95}{\fill[lima,opacity=\c] (\t,0) circle (2pt);}
+          \draw[lima,-{Stealth[length=3mm]},line width=2pt] (4.8,0.4) -- (2.7,0.4);
+          \node[lima,font=\small] at (3.8,0.8) {$a^{+}$};
+        }
+      \end{tikzpicture}
+      \uncover<4->{
+        \begin{ojo}
+          $a^{-}$ \textbf{no} significa ``$a$ negativo''. Si $a=3$, $x\to 3^{-}$ es $x=2{,}9;\ 2{,}99;\ 2{,}999;\dots$
+        \end{ojo}
+      }
+    \end{column}
+  \end{columns}
+  \uncover<3->{
+    \begin{ideaclave}
+      \centering
+      $\displaystyle\lim_{x\to a}f(x)=L
+      \quad\Longleftrightarrow\quad
+      \lim_{x\to a^{-}}f(x)=L \ \ \text{y}\ \ \lim_{x\to a^{+}}f(x)=L$
+
+      \raggedright
+      El límite existe solo si \textbf{los dos laterales existen} y \textbf{son iguales}.
+    \end{ideaclave}
+  }
+\end{frame}
+
+% ============================================================
+% PARTE 3: EJEMPLO RESUELTO (FUNCIÓN A TROZOS)
+% ============================================================
+\begin{frame}{Límites laterales en una función a trozos}
+  \begin{ejemplo}[función a trozos]
+    Calcula $\displaystyle\lim_{x\to 2}f(x)$ si \ $f(x)=\begin{cases}x^2 & \text{si } x<2\\ 6-x & \text{si } x\geq 2\end{cases}$
+    \vspace{2pt}
+    \begin{columns}[c]
+      \begin{column}{0.55\textwidth}
+        \uncover<2->{\paso{1)} Por la izquierda ($x<2$) se usa el trozo $x^2$:\\[2pt]
+        \hspace*{1cm}$\displaystyle\lim_{x\to 2^{-}}x^2=2^2=\cizq{4}$\\[6pt]}%
+        \uncover<3->{\paso{2)} Por la derecha ($x>2$) se usa el trozo $6-x$:\\[2pt]
+        \hspace*{1cm}$\displaystyle\lim_{x\to 2^{+}}(6-x)=6-2=\cder{4}$\\[6pt]}%
+        \uncover<4->{\paso{3)} Laterales iguales: \resultado{\lim_{x\to 2}f(x)=4}}
+      \end{column}
+      \begin{column}{0.43\textwidth}
+        \centering
+        \uncover<2->{
+        \begin{tikzpicture}
+          \begin{axis}[ejes, width=5.4cm, height=3.7cm,
+              xmin=-0.5, xmax=5.5, ymin=-0.5, ymax=5.5,
+              xtick={2}, ytick={4}, samples=60]
+            \addplot[azul, line width=1.5pt, domain=0:2] {x^2};
+            \only<3->{\addplot[lima, line width=1.5pt, domain=2:5.3] {6-x};}
+            \only<4->{\node[lleno] at (axis cs:2,4) {};
+              \addplot[gris,dashed] coordinates {(2,0) (2,4)};
+              \addplot[gris,dashed] coordinates {(0,4) (2,4)};}
+          \end{axis}
+        \end{tikzpicture}
+        }
+      \end{column}
+    \end{columns}
+  \end{ejemplo}
+\end{frame}
+
+% ============================================================
+% PARTE 3: PRUÉBALO TÚ
+% ============================================================
+\begin{frame}{Pruébalo tú: ¿existe el límite?}
+  \begin{pruebalo}
+    Si $g(x)=\begin{cases}x+1 & \text{si } x<3\\ 2x-3 & \text{si } x\geq 3\end{cases}$, ¿existe $\displaystyle\lim_{x\to 3}g(x)$?
+  \end{pruebalo}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \uncover<2->{\paso{Izquierda:} $\displaystyle\lim_{x\to 3^{-}}(x+1)=3+1=\cizq{4}$\\[6pt]}%
+      \uncover<3->{\paso{Derecha:} $\displaystyle\lim_{x\to 3^{+}}(2x-3)=6-3=\cder{3}$\\[6pt]}%
+      \uncover<4->{\paso{Conclusión:} $4\neq 3$ \quad \resultado{\lim_{x\to 3}g(x)\ \text{no existe}}}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \uncover<2->{
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=6cm, height=4.6cm,
+            xmin=-0.5, xmax=5.5, ymin=-0.5, ymax=7.5,
+            xtick={3}, ytick={3,4}]
+          \addplot[azul, line width=1.5pt, domain=0:3] {x+1};
+          \node[hueco] at (axis cs:3,4) {};
+          \only<3->{\addplot[lima, line width=1.5pt, domain=3:5] {2*x-3};
+            \node[lleno] at (axis cs:3,3) {};}
+        \end{axis}
+      \end{tikzpicture}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PARTE 4: CUANDO NO EXISTE - SALTO
+% ============================================================
+\begin{frame}{Parte 4: ¿Cuándo NO existe el límite? \quad Caso 1: salto}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=7cm, height=5.6cm,
+            xmin=-0.5, xmax=4.2, ymin=-0.3, ymax=4.2,
+            xtick={2}, ytick={1,3}]
+          \addplot[turquesa, line width=1.5pt, domain=-0.3:2] {1};
+          \addplot[turquesa, line width=1.5pt, domain=2:4] {3};
+          \node[lleno] at (axis cs:2,1) {};
+          \node[hueco] at (axis cs:2,3) {};
+          \only<2->{\node[izq] at (axis cs:1.7,1) {};
+            \draw[azul,-{Stealth},thick] (axis cs:0.6,1.4) -- (axis cs:1.6,1.4);}
+          \only<3->{\node[der] at (axis cs:2.3,3) {};
+            \draw[lima,-{Stealth},thick] (axis cs:3.4,3.4) -- (axis cs:2.4,3.4);}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \uncover<2->{\[\lim_{x\to 2^{-}}f(x)=\cizq{1}\]}%
+      \uncover<3->{\[\lim_{x\to 2^{+}}f(x)=\cder{3}\]}%
+      \uncover<4->{
+        \begin{ideaclave}
+          Los laterales existen pero son \textbf{distintos} ($1\neq 3$): la gráfica ``salta''.
+
+          \centering\resultado{\lim_{x\to 2}f(x)\ \text{no existe}}
+        \end{ideaclave}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PARTE 4: CRECE SIN PARAR
+% ============================================================
+\begin{frame}{¿Cuándo NO existe el límite? \quad Caso 2: crece sin parar}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=6.4cm, height=4.8cm,
+            xmin=-3, xmax=3, ymin=-0.5, ymax=8,
+            xtick={-2,-1,1,2}, ytick={2,4,6}, samples=150]
+          \addplot[turquesa, line width=1.5pt, domain=-3:-0.36] {1/x^2};
+          \addplot[turquesa, line width=1.5pt, domain=0.36:3] {1/x^2};
+          \only<2->{\addplot[gris,dashed] coordinates {(0,0) (0,8)};}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering $f(x)=\dfrac{1}{x^2}$\par\vspace{3pt}
+      \uncover<2->{
+        \renewcommand{\arraystretch}{1.15}
+        \centering
+        \begin{tabular}{c|c}
+          $x$ & $f(x)$\\\hline
+          $0{,}1$ & $100$\\
+          $0{,}01$ & $10\,000$\\
+          $0{,}001$ & $1\,000\,000$\\
+        \end{tabular}
+      }
+      \uncover<3->{\par\vspace{3pt}
+        $\displaystyle\lim_{x\to 0}\frac{1}{x^2}=+\infty$\par
+      }
+      \uncover<4->{
+        \begin{ojo}
+          $+\infty$ \textbf{no es un número}: solo indica que crece sin parar. El límite \textbf{no existe} como número real (lo vemos en la clase 5).
+        \end{ojo}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PARTE 4: OSCILA
+% ============================================================
+\begin{frame}{¿Cuándo NO existe el límite? \quad Caso 3: oscila}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=6.6cm, height=4.6cm,
+            xmin=-0.5, xmax=0.5, ymin=-1.4, ymax=1.4,
+            xtick=\empty, ytick={-1,1}, samples=1500]
+          \addplot[turquesa, line width=0.7pt, domain=0.005:0.5] {sin(deg(1/x))};
+          \addplot[turquesa, line width=0.7pt, domain=-0.5:-0.005] {sin(deg(1/x))};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \[ f(x)=\sin\!\left(\frac{1}{x}\right) \]
+      \begin{itemize}
+        \item<2-> Cerca de $x=0$, la función sube y baja entre $-1$ y $1$ cada vez más rápido.
+        \item<3-> No se queda cerca de ningún valor.
+      \end{itemize}
+      \uncover<4->{
+        \begin{center}
+          \resultado{\lim_{x\to 0}\sin\!\left(\tfrac{1}{x}\right)\ \text{no existe}}
+        \end{center}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PARTE 5: DE LA IDEA A LA DEFINICIÓN FORMAL
+% ============================================================
+\begin{frame}{Parte 5: ¿Qué significa ``tan cerca como queramos''?}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      Nuestra idea intuitiva usa palabras \textbf{vagas}:
+      \begin{itemize}
+        \item<2-> ``$f(x)$ se acerca \textbf{tanto como queramos} a $L$''
+        \item<3-> ``$x$ \textbf{suficientemente cerca} de $a$''
+      \end{itemize}
+      \uncover<4->{
+        \begin{ideaclave}
+          ¿Qué tan cerca es ``cerca''? Para que nadie pueda discutirlo, cambiamos las palabras por \textbf{distancias} medidas con números.
+        \end{ideaclave}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \uncover<5->{
+        \begin{recuerda}
+          La distancia entre dos números $p$ y $q$ en la recta es $|p-q|$.
+        \end{recuerda}
+        \centering
+        \begin{tikzpicture}
+          \draw[verdeosc,-{Stealth}] (-0.3,0) -- (5.3,0);
+          \fill[verdeosc] (1,0) circle (2pt) node[below=3pt]{$q$};
+          \fill[verdeosc] (4,0) circle (2pt) node[below=3pt]{$p$};
+          \draw[decorate,decoration={brace,amplitude=6pt},lima,thick] (1,0.15) -- (4,0.15) node[midway,above=6pt,text=verdeosc]{$|p-q|$};
+        \end{tikzpicture}
+      }
+      \uncover<6->{
+        \begin{itemize}
+          \item $|f(x)-L|$: distancia entre $f(x)$ y $L$.
+          \item $|x-a|$: distancia entre $x$ y $a$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% EL DESAFÍO ÉPSILON
+% ============================================================
+\begin{frame}{El juego del desafío: épsilon ($\varepsilon$) y delta ($\delta$)}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=7cm, height=5.5cm,
+            xmin=-0.3, xmax=5, ymin=-0.3, ymax=5.6,
+            xtick={2.5}, xticklabels={$a$},
+            ytick={2.6875}, yticklabels={$L$}, samples=80]
+          % banda épsilon
+          \only<2->{
+            \fill[lima,opacity=0.22] (axis cs:-0.3,1.8875) rectangle (axis cs:5,3.4875);
+            \addplot[lima,dashed,thick] coordinates {(-0.3,3.4875) (5,3.4875)} node[pos=0.97,above,font=\scriptsize,text=verdeosc]{$L+\varepsilon$};
+            \addplot[lima,dashed,thick] coordinates {(-0.3,1.8875) (5,1.8875)} node[pos=0.97,below,font=\scriptsize,text=verdeosc]{$L-\varepsilon$};
+          }
+          % banda delta
+          \only<4->{
+            \fill[azul,opacity=0.18] (axis cs:1.9028,-0.3) rectangle (axis cs:3.0972,5.6);
+            \addplot[azul,dashed,thick] coordinates {(1.9028,-0.3) (1.9028,5.6)};
+            \addplot[azul,dashed,thick] coordinates {(3.0972,-0.3) (3.0972,5.6)};
+            \node[font=\scriptsize,text=azul] at (axis cs:1.6,5.2) {$a-\delta$};
+            \node[font=\scriptsize,text=azul] at (axis cs:3.4,5.2) {$a+\delta$};
+          }
+          \addplot[turquesa, line width=1.6pt, domain=-0.2:4.8] {0.15*x^2+0.5*x+0.5};
+          % tramo dentro del rectángulo
+          \only<5->{\addplot[verdeosc, line width=3pt, domain=1.9028:3.0972] {0.15*x^2+0.5*x+0.5};}
+          \node[hueco] at (axis cs:2.5,2.6875) {};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{enumerate}
+        \item<2-> \textbf{El desafío:} alguien elige un número $\varepsilon>0$ (tan pequeño como quiera) y exige que $f(x)$ quede en la \textcolor{lima}{\textbf{banda verde}}: \ $|f(x)-L|<\varepsilon$
+        \item<3-> \textbf{Nuestra respuesta:} buscamos un $\delta>0$...
+        \item<4-> ...tal que si $x$ está en la \textcolor{azul}{\textbf{banda azul}} (sin ser $a$): \ $0<|x-a|<\delta$
+        \item<5-> ...entonces el gráfico queda \textbf{dentro} de la banda verde.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% EPSILON MÁS PEQUEÑO
+% ============================================================
+\begin{frame}{Si el desafío es más exigente, achicamos $\delta$}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=7cm, height=5.6cm,
+            xmin=-0.3, xmax=5, ymin=-0.3, ymax=5.6,
+            xtick={2.5}, xticklabels={$a$},
+            ytick={2.6875}, yticklabels={$L$}, samples=80]
+          \only<1>{
+            \fill[lima,opacity=0.22] (axis cs:-0.3,1.8875) rectangle (axis cs:5,3.4875);
+            \fill[azul,opacity=0.18] (axis cs:1.9028,-0.3) rectangle (axis cs:3.0972,5.6);
+          }
+          \only<2->{
+            \fill[lima,opacity=0.22] (axis cs:-0.3,2.2875) rectangle (axis cs:5,3.0875);
+            \addplot[lima,dashed,thick] coordinates {(-0.3,3.0875) (5,3.0875)};
+            \addplot[lima,dashed,thick] coordinates {(-0.3,2.2875) (5,2.2875)};
+          }
+          \only<3->{
+            \fill[azul,opacity=0.18] (axis cs:2.1914,-0.3) rectangle (axis cs:2.8086,5.6);
+            \addplot[azul,dashed,thick] coordinates {(2.1914,-0.3) (2.1914,5.6)};
+            \addplot[azul,dashed,thick] coordinates {(2.8086,-0.3) (2.8086,5.6)};
+            \addplot[verdeosc, line width=3pt, domain=2.1914:2.8086] {0.15*x^2+0.5*x+0.5};
+          }
+          \addplot[turquesa, line width=1.6pt, domain=-0.2:4.8] {0.15*x^2+0.5*x+0.5};
+          \node[hueco] at (axis cs:2.5,2.6875) {};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{itemize}
+        \item<1-> Antes: $\varepsilon=0{,}8$ y nos sirvió $\delta\approx 0{,}6$.
+        \item<2-> Nuevo desafío: $\varepsilon=0{,}4$ (banda verde más angosta).
+        \item<3-> Respuesta: $\delta\approx 0{,}3$ (banda azul más angosta).
+      \end{itemize}
+      \uncover<4->{
+        \begin{ideaclave}
+          El límite es $L$ si \textbf{ganamos siempre}: para \textbf{cada} $\varepsilon>0$, por pequeño que sea, existe un $\delta>0$ que funciona.
+        \end{ideaclave}
+      }
+      \uncover<5->{
+        \nota{Si los lados no son simétricos, se usa el $\delta$ del lado \textbf{más angosto}.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DEDUCCIÓN DE LA DEFINICIÓN
+% ============================================================
+\begin{frame}{Deduzcamos la definición: traducir frase por frase}
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{m{6.4cm} >{\centering\arraybackslash}m{0.8cm} m{5.2cm}}
+    \toprule
+    \textbf{Idea intuitiva} & & \textbf{Lenguaje matemático}\\
+    \midrule
+    \uncover<2->{``$f(x)$ se acerca \textbf{tanto como queramos} a $L$''} & \uncover<2->{$\Longrightarrow$} & \uncover<2->{para \textbf{todo} $\varepsilon>0$: $|f(x)-L|<\varepsilon$}\\
+    \uncover<3->{``cuando $x$ está \textbf{suficientemente cerca} de $a$''} & \uncover<3->{$\Longrightarrow$} & \uncover<3->{\textbf{existe} $\delta>0$: $|x-a|<\delta$}\\
+    \uncover<4->{``\textbf{pero distinto} de $a$''} & \uncover<4->{$\Longrightarrow$} & \uncover<4->{$0<|x-a|$}\\
+    \uncover<5->{``\textbf{cuando} ... \textbf{entonces} ...''} & \uncover<5->{$\Longrightarrow$} & \uncover<5->{si ... $\Rightarrow$ ...}\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3cm}
+  \uncover<6->{
+    \nota{El $0<|x-a|$ dice exactamente lo que ya vimos: lo que pasa \textbf{en} $x=a$ no importa.}
+  }
+\end{frame}
+
+% ============================================================
+% DEFINICIÓN FORMAL
+% ============================================================
+\begin{frame}{Definición formal de límite (épsilon-delta)}
+  \begin{definicion}
+    \centering
+    $\displaystyle\lim_{x\to a}f(x)=L$ \ si para todo $\varepsilon>0$ existe un $\delta>0$ tal que
+    \[
+      0<|x-a|<\delta \ \Longrightarrow\ |f(x)-L|<\varepsilon
+    \]
+    \uncover<2->{En símbolos:\quad $\forall\,\varepsilon>0\ \ \exists\,\delta>0:\ \ 0<|x-a|<\delta\ \Rightarrow\ |f(x)-L|<\varepsilon$}
+  \end{definicion}
+  \uncover<3->{
+    \begin{ojo}
+      El orden importa: \textbf{primero} nos dan $\varepsilon$ y \textbf{después} elegimos $\delta$. Por eso $\delta$ casi siempre depende de $\varepsilon$.
+    \end{ojo}
+  }
+\end{frame}
+
+\begin{frame}{La definición formal, letra por letra}
+  \centering
+  $\forall\,\varepsilon>0\ \ \exists\,\delta>0:\ \ 0<|x-a|<\delta\ \Rightarrow\ |f(x)-L|<\varepsilon$
+  \begin{formula}
+    \begin{columns}[t]
+      \begin{column}{0.48\textwidth}
+        \uncover<2->{$\forall$: ``para todo''.\\[2pt]}%
+        \uncover<3->{$\varepsilon$ (épsilon): qué tan cerca de $L$ nos exigen estar.\\[2pt]}%
+        \uncover<4->{$\exists$: ``existe''.\\[2pt]}%
+        \uncover<5->{$\delta$ (delta): qué tan cerca de $a$ debe estar $x$.}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \uncover<6->{$0<|x-a|$: $x$ distinto de $a$.\\[2pt]}%
+        \uncover<7->{$|x-a|<\delta$: $x$ entre $a-\delta$ y $a+\delta$.\\[2pt]}%
+        \uncover<8->{$|f(x)-L|<\varepsilon$: $f(x)$ entre $L-\varepsilon$ y $L+\varepsilon$.\\[2pt]}%
+        \uncover<9->{$\Rightarrow$: ``entonces''.}
+      \end{column}
+    \end{columns}
+  \end{formula}
+  \uncover<10->{
+    \nota{Se lee: ``para todo épsilon positivo existe un delta positivo tal que, si la distancia entre $x$ y $a$ es mayor que cero y menor que delta, entonces la distancia entre $f(x)$ y $L$ es menor que épsilon''.}
+  }
+\end{frame}
+
+% ============================================================
+% MÉTODO DE DEMOSTRACIÓN
+% ============================================================
+\begin{frame}{¿Cómo se demuestra un límite con la definición?}
+  \begin{enumerate}
+    \setlength{\itemsep}{6pt}
+    \item<2-> \paso{Escribir la meta:} queremos lograr $|f(x)-L|<\varepsilon$.
+    \item<3-> \paso{Borrador (buscar $\delta$):} transformar $|f(x)-L|$ hasta que aparezca $|x-a|$, y despejar.
+    \item<4-> \paso{Elegir $\delta$} en función de $\varepsilon$ (por ejemplo $\delta=\frac{\varepsilon}{2}$).
+    \item<5-> \paso{Demostración:} partir de $0<|x-a|<\delta$ y llegar, paso a paso, a $|f(x)-L|<\varepsilon$.
+    \item<6-> \paso{Concluir:} como $\varepsilon$ era cualquiera, el límite queda demostrado.
+  \end{enumerate}
+  \uncover<7->{
+    \begin{ojo}
+      El borrador \textbf{no} es la demostración: en el borrador vamos de la meta hacia $\delta$; en la demostración recorremos el camino al revés, desde $\delta$ hasta la meta.
+    \end{ojo}
+  }
+\end{frame}
+
+% ============================================================
+% DEMOSTRACIÓN 1
+% ============================================================
+\begin{frame}{Demostración 1}
+  \centering Demostrar que \ $\displaystyle\lim_{x\to 3}(2x+1)=7$\par\vspace{2pt}\raggedright
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \begin{ejemplo}[borrador]
+        \uncover<2->{Meta: $|(2x+1)-7|<\varepsilon$\\[3pt]}%
+        \uncover<3->{Simplificamos: $|2x-6|=|2(x-3)|=2|x-3|$\\[3pt]}%
+        \uncover<4->{Queremos: $2|x-3|<\varepsilon \iff |x-3|<\dfrac{\varepsilon}{2}$\\[3pt]}%
+        \uncover<5->{Elegimos: \resultado{\delta=\frac{\varepsilon}{2}}}
+      \end{ejemplo}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \uncover<6->{
+      \begin{ejemplo}[demostración]
+        Sea $\varepsilon>0$ y $\delta=\frac{\varepsilon}{2}$. Si $0<|x-3|<\delta$:
+        \[
+          \begin{aligned}
+            |(2x+1)-7| &= 2|x-3|\\
+            \uncover<7->{&< 2\delta}\\
+            \uncover<8->{&= 2\cdot\tfrac{\varepsilon}{2}=\varepsilon}
+          \end{aligned}
+        \]
+        \uncover<9->{Luego $|(2x+1)-7|<\varepsilon$. \hfill $\blacksquare$}
+      \end{ejemplo}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% POR QUÉ QUEDA DEMOSTRADO
+% ============================================================
+\begin{frame}{¿Por qué queda demostrado?}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item<1-> La definición pide: \textbf{para cada} $\varepsilon>0$, \textbf{encontrar} un $\delta>0$ que funcione.
+        \item<2-> Nosotros no elegimos un $\varepsilon$ en particular: trabajamos con un $\varepsilon$ \textbf{cualquiera}.
+        \item<3-> Para ese $\varepsilon$ dimos una fórmula concreta: $\delta=\frac{\varepsilon}{2}$.
+        \item<4-> Y probamos que con ese $\delta$ siempre se cumple $|f(x)-7|<\varepsilon$.
+      \end{itemize}
+      \uncover<5->{
+        \begin{ideaclave}
+          Sirve para \textbf{cualquier} $\varepsilon$, o sea para \textbf{todos}: justo lo que pide la definición.
+        \end{ideaclave}
+      }
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \uncover<6->{
+        \paso{Comprobemos con números:} si $\varepsilon=0{,}1$, entonces $\delta=0{,}05$.
+
+        \vspace{3pt}
+        \centering
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{c|c|c}
+          $x$ & $2x+1$ & $|f(x)-7|$\\\hline
+          \uncover<7->{$2{,}96$} & \uncover<7->{$6{,}92$} & \uncover<7->{$0{,}08<0{,}1$ \checkmark}\\
+          \uncover<8->{$3{,}04$} & \uncover<8->{$7{,}08$} & \uncover<8->{$0{,}08<0{,}1$ \checkmark}\\
+          \uncover<9->{$3{,}049$} & \uncover<9->{$7{,}098$} & \uncover<9->{$0{,}098<0{,}1$ \checkmark}\\
+        \end{tabular}
+      }
+      \uncover<10->{\nota{Pendiente $2$: la banda azul mide la mitad que la verde.}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DEMOSTRACIÓN 2: EL PROBLEMA DEL INICIO
+% ============================================================
+\begin{frame}{Demostración 2: el problema del inicio}
+  \centering Demostrar que \ $\displaystyle\lim_{x\to 1}\frac{x^2-1}{x-1}=2$\par\vspace{2pt}\raggedright
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \begin{ejemplo}[borrador]
+        \uncover<2->{Como $x\neq 1$, podemos simplificar:\\[2pt]
+        $\dfrac{x^2-1}{x-1}=\dfrac{(x-1)(x+1)}{x-1}=x+1$\\[4pt]}
+        \uncover<3->{Meta: $|(x+1)-2|=|x-1|<\varepsilon$\\[3pt]}%
+        \uncover<4->{Elegimos: \resultado{\delta=\varepsilon}}
+      \end{ejemplo}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \uncover<5->{
+      \begin{ejemplo}[demostración]
+        Sea $\varepsilon>0$ y $\delta=\varepsilon$. Si $0<|x-1|<\delta$, entonces $x\neq 1$ y
+        \[
+          \left|\frac{x^2-1}{x-1}-2\right|=|x-1|<\delta=\varepsilon \qquad \blacksquare
+        \]
+      \end{ejemplo}
+      }
+    \end{column}
+  \end{columns}
+  \uncover<6->{
+    \begin{ideaclave}
+      Por eso la definición exige $0<|x-a|$: como $x\neq 1$, pudimos cancelar $(x-1)$.
+    \end{ideaclave}
+  }
+\end{frame}
+
+% ============================================================
+% DEMOSTRACIÓN 3: UNA FUNCIÓN NO LINEAL (BORRADOR)
+% ============================================================
+\begin{frame}{Demostración 3: borrador}
+  \centering Demostrar que \ $\displaystyle\lim_{x\to 2}x^2=4$\par\vspace{2pt}\raggedright
+  \begin{columns}[t]
+    \begin{column}{0.52\textwidth}
+      \begin{ejemplo}[borrador]
+        \uncover<2->{Meta: $|x^2-4|<\varepsilon$\\[1pt]}%
+        \uncover<3->{Factorizamos: $|x^2-4|=|x-2|\cdot|x+2|$\\[1pt]}%
+        \uncover<4->{Problema: $|x+2|$ cambia con $x$: hay que \textbf{acotarlo}.\\[1pt]}%
+        \uncover<5->{Si $\delta\leq 1$: $|x-2|<1\Rightarrow 1<x<3$\uncover<6->{$\Rightarrow |x+2|<5$}\\[1pt]}%
+        \uncover<7->{Así $|x^2-4|<5|x-2|$ y basta $|x-2|<\frac{\varepsilon}{5}$.\\[1pt]}%
+      \end{ejemplo}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \uncover<5->{
+      \begin{tikzpicture}[scale=0.8]
+        \draw[verdeosc,-{Stealth}] (-0.3,0) -- (5.3,0) node[right]{$x$};
+        \fill[azul,opacity=0.18] (1,-0.3) rectangle (4,0.3);
+        \foreach \t/\l in {1/1,2.5/2,4/3}{\draw[verdeosc] (\t,0.1) -- (\t,-0.1) node[below]{$\l$};}
+        \draw[decorate,decoration={brace,amplitude=5pt},azul,thick] (1,0.35) -- (4,0.35) node[midway,above=6pt,font=\small]{$|x-2|<1$};
+      \end{tikzpicture}
+      }
+      \uncover<8->{\vspace{4pt}Elegimos: \resultado{\delta=\min\left\{1,\ \frac{\varepsilon}{5}\right\}}}
+      \uncover<9->{
+        \begin{recuerda}
+          $\min\{p,q\}$ es el \textbf{menor} de los dos. Así $\delta\leq 1$ y $\delta\leq\frac{\varepsilon}{5}$ a la vez.
+        \end{recuerda}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% DEMOSTRACIÓN 3: DEMOSTRACIÓN
+% ============================================================
+\begin{frame}{Demostración 3: demostración}
+  \centering Demostrar que \ $\displaystyle\lim_{x\to 2}x^2=4$\par\vspace{2pt}\raggedright
+  \begin{columns}[t]
+    \begin{column}{0.52\textwidth}
+      \begin{ejemplo}[demostración]
+        Sea $\varepsilon>0$ y $\delta=\min\left\{1,\frac{\varepsilon}{5}\right\}$. Si $0<|x-2|<\delta$:
+        \begin{itemize}
+          \item<2-> Como $\delta\leq 1$: $|x-2|<1$, luego $|x+2|<5$.
+          \item<3-> Como $\delta\leq\frac{\varepsilon}{5}$: $|x-2|<\frac{\varepsilon}{5}$.
+        \end{itemize}
+        \uncover<4->{Entonces:
+        \[
+          |x^2-4|=|x-2|\cdot|x+2|<\frac{\varepsilon}{5}\cdot 5=\varepsilon \qquad\blacksquare
+        \]}
+      \end{ejemplo}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \uncover<5->{
+        \paso{¿Por qué queda demostrado?}
+        \begin{itemize}
+          \item Tomamos un $\varepsilon>0$ \textbf{cualquiera}.
+          \item Dimos un $\delta$ concreto que depende de $\varepsilon$.
+          \item Probamos que $0<|x-2|<\delta$ obliga a $|x^2-4|<\varepsilon$.
+        \end{itemize}
+      }
+      \uncover<6->{
+        \begin{ojo}
+          Sin el $\min$ la prueba falla: con $\delta=\frac{\varepsilon}{5}$ y un $\varepsilon$ grande, $x$ podría alejarse de $2$ y ya no se cumpliría $|x+2|<5$.
+        \end{ojo}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PRUÉBALO TÚ: DEMOSTRACIÓN
+% ============================================================
+\begin{frame}{Pruébalo tú: demuestra con la definición}
+  \begin{pruebalo}
+    Demuestra que $\displaystyle\lim_{x\to 4}(5-3x)=-7$.
+  \end{pruebalo}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \uncover<2->{\paso{Borrador:} $|(5-3x)-(-7)|=|12-3x|=3|x-4|$\\[4pt]}%
+      \uncover<3->{$3|x-4|<\varepsilon\iff|x-4|<\dfrac{\varepsilon}{3}$\\[4pt]}%
+      \uncover<4->{Elegimos \resultado{\delta=\frac{\varepsilon}{3}}}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \uncover<5->{\paso{Demostración:} sea $\varepsilon>0$ y $\delta=\frac{\varepsilon}{3}$. Si $0<|x-4|<\delta$:
+      \[
+        |(5-3x)+7|=3|x-4|<3\cdot\frac{\varepsilon}{3}=\varepsilon \qquad\blacksquare
+      \]}
+      \uncover<6->{\nota{Fíjate que $|12-3x|=|-3(x-4)|=3|x-4|$: el valor absoluto elimina el signo negativo.}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% LO MÁS IMPORTANTE
+% ============================================================
+\begin{frame}{Lo más importante antes de practicar}
+  \begin{importante}
+    \begin{itemize}
+      \setlength{\itemsep}{5pt}
+      \item<1-> $\displaystyle\lim_{x\to a}f(x)=L$: $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$.
+      \item<2-> El límite mira lo que pasa \textbf{cerca} de $a$, no \textbf{en} $a$: $f(a)$ puede no existir o ser distinto.
+      \item<3-> Existe solo si los dos \textbf{laterales} existen y son \textbf{iguales}.
+      \item<4-> No existe si hay \textbf{salto}, si \textbf{crece sin parar} o si \textbf{oscila}.
+      \item<5-> Se estima con \textbf{tablas} (por ambos lados) y con \textbf{gráficos}.
+      \item<6-> Se \textbf{demuestra} con la definición: $\forall\,\varepsilon>0\ \exists\,\delta>0:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.
+    \end{itemize}
+  \end{importante}
+\end{frame}
+
+% ============================================================
+% PARTE 5: SELECCIÓN MÚLTIPLE
+% ============================================================
+\begin{frame}{Parte 6: Actividades \quad I. Selección múltiple (1/4)}
+  \textbf{1.} ¿Qué significa la expresión $\displaystyle\lim_{x\to 3}f(x)=5$?
+  \vspace{0.2cm}
+  \begin{enumerate}
+    \setlength{\itemsep}{5pt}
+    \item[A)] $f(3)=5$.
+    \item[B)] \alt<2->{\correcta{Cuando $x$ se acerca a $3$, $f(x)$ se acerca a $5$.}}{Cuando $x$ se acerca a $3$, $f(x)$ se acerca a $5$.}
+    \item[C)] Cuando $x$ se acerca a $5$, $f(x)$ se acerca a $3$.
+    \item[D)] $f(x)$ nunca puede valer $5$.
+  \end{enumerate}
+  \uncover<3->{
+    \begin{ojo}
+      La A es la trampa típica: el límite no dice nada sobre $f(3)$. La C invierte los papeles de $a$ y $L$.
+    \end{ojo}
+  }
+\end{frame}
+
+\begin{frame}{Parte 6: Actividades \quad I. Selección múltiple (2/4)}
+  \textbf{2.} Si $\displaystyle\lim_{x\to 2^{-}}f(x)=4$, $\displaystyle\lim_{x\to 2^{+}}f(x)=4$ y $f(2)=7$, entonces $\displaystyle\lim_{x\to 2}f(x)$ es:
+  \vspace{0.2cm}
+  \begin{enumerate}
+    \setlength{\itemsep}{5pt}
+    \item[A)] $7$
+    \item[B)] \alt<2->{\correcta{$4$}}{$4$}
+    \item[C)] No existe.
+    \item[D)] $11$
+  \end{enumerate}
+  \uncover<3->{\nota{Los laterales son iguales a $4$. El valor $f(2)=7$ no influye en el límite.}}
+\end{frame}
+
+\begin{frame}{Parte 6: Actividades \quad I. Selección múltiple (3/4)}
+  \textbf{3.} Con la tabla de $f(x)=x^2$, estima $\displaystyle\lim_{x\to 3}x^2$:
+  \vspace{0.1cm}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{c|ccc|ccc}
+      $x$ & \cizq{$2{,}9$} & \cizq{$2{,}99$} & \cizq{$2{,}999$} & \cder{$3{,}001$} & \cder{$3{,}01$} & \cder{$3{,}1$}\\\hline
+      $f(x)$ & $8{,}41$ & $8{,}9401$ & $8{,}994001$ & $9{,}006001$ & $9{,}0601$ & $9{,}61$\\
+    \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \setlength{\itemsep}{4pt}
+    \item[A)] $8$
+    \item[B)] \alt<2->{\correcta{$9$}}{$9$}
+    \item[C)] $3$
+    \item[D)] No existe.
+  \end{enumerate}
+  \uncover<3->{\nota{Por ambos lados los valores se acercan a $9$.}}
+\end{frame}
+
+\begin{frame}{Parte 6: Actividades \quad I. Selección múltiple (4/4)}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \textbf{4.} ¿Cuánto vale $\displaystyle\lim_{x\to 0}\frac{|x|}{x}$?
+      \vspace{0.2cm}
+      \begin{enumerate}
+        \setlength{\itemsep}{5pt}
+        \item[A)] $1$
+        \item[B)] $-1$
+        \item[C)] $0$
+        \item[D)] \alt<2->{\correcta{No existe.}}{No existe.}
+      \end{enumerate}
+      \uncover<3->{
+        \begin{itemize}
+          \item Si $x>0$: $\dfrac{|x|}{x}=\dfrac{x}{x}=\cder{1}$.
+          \item Si $x<0$: $\dfrac{|x|}{x}=\dfrac{-x}{x}=\cizq{-1}$.
+          \item Laterales distintos: no existe.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \uncover<3->{
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=6cm, height=4.8cm,
+            xmin=-3, xmax=3, ymin=-1.8, ymax=1.8,
+            xtick={-2,-1,1,2}, ytick={-1,1}]
+          \addplot[azul, line width=1.5pt, domain=-2.8:0] {-1};
+          \addplot[lima, line width=1.5pt, domain=0:2.8] {1};
+          \node[hueco] at (axis cs:0,-1) {};
+          \node[hueco] at (axis cs:0,1) {};
+        \end{axis}
+      \end{tikzpicture}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PARTE 5: DESARROLLO 1 - LEER EL GRÁFICO
+% ============================================================
+\begin{frame}{Parte 6: Actividades \quad II. Desarrollo (1/2): lee el gráfico}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ejes, width=7.3cm, height=5.9cm,
+            xmin=-3.5, xmax=4.5, ymin=-1.5, ymax=4.5,
+            xtick={-2,0,1,3}, ytick={-1,1,2,3,4}, samples=80]
+          \addplot[turquesa, line width=1.5pt, domain=-3.3:1] {0.5*x^2+1.5};
+          \addplot[turquesa, line width=1.5pt, domain=1:3] {-x+2};
+          \addplot[turquesa, line width=1.5pt, domain=3:4.3] {3};
+          \node[hueco] at (axis cs:1,2) {};
+          \node[hueco] at (axis cs:1,1) {};
+          \node[lleno] at (axis cs:1,4) {};
+          \node[hueco] at (axis cs:3,-1) {};
+          \node[lleno] at (axis cs:3,3) {};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{l l}
+        a) $\displaystyle\lim_{x\to -2}f(x)$ & \uncover<2->{\color{verde}\textbf{$=3$}}\\
+        b) $\displaystyle\lim_{x\to 0}f(x)$ & \uncover<3->{\color{verde}\textbf{$=1{,}5$}}\\
+        c) $\displaystyle\lim_{x\to 1^{-}}f(x)$ & \uncover<4->{\color{verde}\textbf{$=2$}}\\
+        d) $\displaystyle\lim_{x\to 1^{+}}f(x)$ & \uncover<5->{\color{verde}\textbf{$=1$}}\\
+        e) $\displaystyle\lim_{x\to 1}f(x)$ & \uncover<6->{\color{verde}\textbf{no existe}}\\
+        f) $f(1)$ & \uncover<7->{\color{verde}\textbf{$=4$}}\\
+        g) $\displaystyle\lim_{x\to 3}f(x)$ & \uncover<8->{\color{verde}\textbf{no existe}}\\
+      \end{tabular}
+
+      \uncover<9->{\nota{En $x=3$: por la izquierda se acerca a $-1$ y por la derecha a $3$. Que $f(3)=3$ no cambia nada.}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+% PARTE 5: DESARROLLO 2 - TABLA
+% ============================================================
+\begin{frame}{Parte 6: Actividades \quad II. Desarrollo (2/2): estima con una tabla}
+  \begin{columns}[c]
+    \begin{column}{0.35\textwidth}
+      \[ \lim_{x\to 0}\frac{\sqrt{x+9}-3}{x} \]
+    \end{column}
+    \begin{column}{0.63\textwidth}
+      \uncover<2->{\paso{1) Reemplazar:} $\dfrac{\sqrt{9}-3}{0}=\dfrac{0}{0}$ \nota{(indeterminación: usamos la tabla)}\\[4pt]}%
+      \uncover<3->{\paso{2) Calculadora:} valores cercanos a $0$ por ambos lados.}
+    \end{column}
+  \end{columns}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{c|ccc|ccc}
+      $x$ & \uncover<3->{\cizq{$-0{,}1$}} & \uncover<4->{\cizq{$-0{,}01$}} & \uncover<5->{\cizq{$-0{,}001$}} & \uncover<6->{\cder{$0{,}001$}} & \uncover<7->{\cder{$0{,}01$}} & \uncover<8->{\cder{$0{,}1$}}\\\hline
+      $f(x)$ & \uncover<3->{$0{,}16713$} & \uncover<4->{$0{,}16671$} & \uncover<5->{$0{,}16667$} & \uncover<6->{$0{,}16667$} & \uncover<7->{$0{,}16662$} & \uncover<8->{$0{,}16621$}\\
+    \end{tabular}
+  \end{center}
+  \uncover<9->{
+    \paso{3) Conclusión:} $0{,}16666\ldots=\dfrac{1}{6}$ \qquad \resultado{\lim_{x\to 0}\frac{\sqrt{x+9}-3}{x}=\frac{1}{6}}
+  }
+  \uncover<10->{
+    \begin{ojo}
+      Valores \textbf{demasiado} pequeños ($x=10^{-12}$) hacen que la calculadora redondee a $0$.
+    \end{ojo}
+  }
+\end{frame}
+
+% ============================================================
+% CIERRE
+% ============================================================
+\begin{frame}{Cierre: lo que nos llevamos hoy}
+  \begin{itemize}
+    \setlength{\itemsep}{8pt}
+    \item<1-> \textbf{Acercarse no es llegar:} el límite describe hacia dónde va $f(x)$, aunque nunca llegue a $x=a$.
+    \item<2-> \textbf{Dos lados, una respuesta:} si izquierda y derecha no coinciden, el límite no existe.
+    \item<3-> \textbf{Tablas y gráficos:} son nuestras primeras herramientas para estimar límites.
+  \end{itemize}
+  \vspace{0.3cm}
+  \uncover<4->{
+    \begin{conecta}
+      \textbf{Próxima clase:} cómo calcular límites \textbf{sin tablas}, con sustitución directa y álgebra de límites.
+    \end{conecta}
+  }
+\end{frame}
+
+\begin{frame}[plain]
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{logoprofejorge.png}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      {\color{verdeosc}\LARGE\textbf{¡Gracias por ver!}}
+
+      \vspace{0.4cm}
+      {\large Suscríbete y nos vemos en la clase 2}
+
+      \vspace{0.3cm}
+      {\color{lima}\rule{6cm}{1.5pt}}
+
+      \vspace{0.3cm}
+      {\color{gris}Prof. Jorge Álvarez Ossandón}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

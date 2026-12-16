@@ -1,0 +1,20 @@
+# Auxiliares de compilación (latexmk los deja en build/)
+build/
+
+# Auxiliares sueltos, por si se compila fuera de latexmk
+*.aux
+*.log
+*.toc
+*.out
+*.nav
+*.snm
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# Sistema
+Thumbs.db
+desktop.ini

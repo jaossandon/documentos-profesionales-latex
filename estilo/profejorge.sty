@@ -1,0 +1,96 @@
+% ============================================================
+%  profejorge.sty
+%  Estilo común de "El profe Jorge": colores del logo, cajas
+%  pedagógicas, estilo de gráficos y comandos.
+%  Lo usan presentaciones, guías y libros.
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{profejorge}[2026/12/15 Estilo comun El profe Jorge]
+
+% ---------- Idioma y codificación ----------
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+
+% ---------- Paquetes ----------
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+
+% ============================================================
+% COLORES DEL LOGO "EL PROFE JORGE"
+% ============================================================
+\definecolor{verdeosc}{RGB}{23,63,53}     % texto del logo
+\definecolor{verde}{RGB}{46,111,84}       % núcleo del átomo
+\definecolor{turquesa}{RGB}{52,150,128}   % órbita turquesa
+\definecolor{menta}{RGB}{113,195,174}     % órbita menta
+\definecolor{lima}{RGB}{112,160,52}       % órbita lima
+\definecolor{limaclaro}{RGB}{191,220,161} % órbita lima clara
+\definecolor{azul}{RGB}{53,103,200}       % electrón azul
+\definecolor{azulclaro}{RGB}{98,143,221}  % símbolos azules
+\definecolor{fondo}{RGB}{248,251,250}     % fondo casi blanco
+\definecolor{gris}{RGB}{110,130,125}
+
+\arrayrulecolor{menta}
+
+% ============================================================
+% CAJAS PEDAGÓGICAS (cada caja: siempre el mismo color e ícono)
+% ============================================================
+\newcommand{\icono}[2]{\tikz[baseline=-0.65ex]\node[circle,fill=white,text=#1,inner sep=0pt,minimum size=1.15em,font=\scriptsize\bfseries]{#2};}
+\tcbset{
+  caja/.style 2 args={enhanced,colback=#1!7!white,colframe=#1,coltitle=white,
+    fonttitle=\bfseries\small,title={#2},boxrule=0.7pt,arc=2pt,
+    left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\small,
+    before skip=4pt,after skip=4pt}
+}
+\newtcolorbox{ideaclave}[1][]{caja={turquesa}{\icono{turquesa}{!}\ Idea clave},#1}
+\newtcolorbox{definicion}[1][]{caja={verdeosc}{\icono{verdeosc}{$\Sigma$}\ Definición},#1}
+\newtcolorbox{formula}[1][]{caja={verdeosc}{\icono{verdeosc}{$f$}\ Fórmula explicada letra por letra},#1}
+\newtcolorbox{ejemplo}[1][]{caja={lima}{\icono{lima}{\checkmark}\ Ejemplo resuelto: #1}}
+\newtcolorbox{ojo}[1][]{caja={azul}{\icono{azul}{!}\ ¡Ojo! Error común},#1}
+\newtcolorbox{recuerda}[1][]{caja={azulclaro}{\icono{azulclaro}{R}\ Recuerda},#1}
+\newtcolorbox{conecta}[1][]{caja={verde}{\icono{verde}{$\infty$}\ Conecta con la vida real},#1}
+\newtcolorbox{pruebalo}[1][]{caja={menta!80!verde}{\icono{turquesa}{?}\ Pruébalo tú},#1}
+\newtcolorbox{importante}[1][]{caja={verdeosc}{\icono{verdeosc}{$\star$}\ Lo más importante},#1}
+
+% ============================================================
+% ESTILO DE GRÁFICOS
+% ============================================================
+\pgfplotsset{
+  ejes/.style={
+    axis lines=middle,
+    axis line style={verdeosc,-{Stealth[length=2mm]}},
+    tick style={verdeosc},
+    ticklabel style={verdeosc,font=\footnotesize},
+    xlabel style={verdeosc,anchor=west},
+    ylabel style={verdeosc,anchor=south},
+    xlabel={$x$}, ylabel={$y$},
+    grid=major, grid style={menta!30!white},
+  }
+}
+\tikzset{
+  hueco/.style={circle,draw=verdeosc,fill=white,line width=1pt,inner sep=2pt},
+  lleno/.style={circle,fill=verdeosc,inner sep=2pt},
+  izq/.style={circle,fill=azul,inner sep=2.2pt},
+  der/.style={circle,fill=lima,inner sep=2.2pt},
+}
+
+% ============================================================
+% COMANDOS
+% ============================================================
+\newcommand{\paso}[1]{{\color{verde}\textbf{#1}}}
+\newcommand{\nota}[1]{{\color{gris}\small #1}}
+\newcommand{\resultado}[1]{\fcolorbox{lima}{limaclaro!40!white}{$\displaystyle\color{verdeosc} #1$}}
+\newcommand{\cizq}[1]{{\color{azul}#1}}
+\newcommand{\cder}[1]{{\color{lima}#1}}
+\newcommand{\correcta}[1]{\colorbox{limaclaro}{#1}}
+
+\endinput

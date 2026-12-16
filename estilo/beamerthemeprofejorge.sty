@@ -1,0 +1,71 @@
+% ============================================================
+%  beamerthemeprofejorge.sty
+%  Tema Beamer de "El profe Jorge".
+%  Uso en cada presentación:
+%    \usetheme{profejorge}
+%    \objetivo{texto del objetivo de la clase}
+%    \pie{texto del centro del pie de página}
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeprofejorge}[2026/12/15 Tema Beamer El profe Jorge]
+
+\RequirePackage{profejorge}
+
+\usetheme{Madrid}
+\usefonttheme[onlymath]{serif} % fórmulas con la tipografía matemática clásica de LaTeX
+
+% ---------- Colores ----------
+\setbeamercolor{background canvas}{bg=fondo}
+\setbeamercolor{normal text}{fg=verdeosc,bg=fondo}
+\setbeamercolor{alerted text}{fg=azul}
+\setbeamercolor{structure}{fg=verde}
+\setbeamercolor{frametitle}{bg=verdeosc,fg=white}
+\setbeamercolor{title}{bg=verdeosc,fg=white}
+\setbeamercolor{itemize item}{fg=lima}
+\setbeamercolor{itemize subitem}{fg=turquesa}
+\setbeamercolor{enumerate item}{fg=verde}
+\setbeamercolor{palette primary}{bg=verdeosc,fg=white}
+\setbeamercolor{palette secondary}{bg=verde,fg=white}
+\setbeamercolor{palette tertiary}{bg=turquesa,fg=white}
+\setbeamercolor{page number in head/foot}{fg=white}
+\setbeamercolor{objetivo}{bg=limaclaro!45!white,fg=verdeosc}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}[circle]
+
+% ---------- Textos que define cada presentación ----------
+\newcommand{\objetivotexto}{}
+\newcommand{\pietexto}{}
+\newcommand{\objetivo}[1]{\renewcommand{\objetivotexto}{#1}}
+\newcommand{\pie}[1]{\renewcommand{\pietexto}{#1}}
+
+% ---------- Título de cada diapositiva + objetivo ----------
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.4cm,ht=3.4ex,dp=1.2ex]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.4cm,ht=2.2ex,dp=0.9ex]{objetivo}
+    \scriptsize\itshape\textbf{Objetivo:} \objetivotexto
+  \end{beamercolorbox}%
+  {\color{lima}\rule{\paperwidth}{1.2pt}}
+}
+
+% ---------- Pie de página ----------
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.4ex,dp=1ex,center]{palette primary}%
+    \scriptsize El profe Jorge
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.55\paperwidth,ht=2.4ex,dp=1ex,center]{palette secondary}%
+    \scriptsize \pietexto
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.4ex,dp=1ex,center]{palette tertiary}%
+    \scriptsize \insertframenumber{} / \inserttotalframenumber
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+\mode<all>
+\endinput
