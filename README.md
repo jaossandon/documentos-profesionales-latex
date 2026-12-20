@@ -8,6 +8,9 @@ Repositorio de documentos escritos en LaTeX: material docente (presentaciones, g
 |---|---|
 | Paquete LaTeX propio (`.sty`): colores, cajas pedagógicas, estilos de gráficos y comandos | [`estilo/profejorge.sty`](estilo/profejorge.sty) |
 | Tema Beamer propio: título con objetivo de la clase y pie de página configurables | [`estilo/beamerthemeprofejorge.sty`](estilo/beamerthemeprofejorge.sty) |
+| Paquete propio para guías y libros: portadas, encabezados con `fancyhdr`, títulos con `titlesec`, teoremas, demostraciones y listas de ejercicios con `enumitem` | [`estilo/profejorge-libro.sty`](estilo/profejorge-libro.sty) |
+| Libro modular con clase `book`: un archivo principal y un archivo por capítulo (`\input`), índice automático y referencias cruzadas | [`libro/libro.tex`](material-docente/matematica/calculo-diferencial/libro/libro.tex) |
+| Matemática formal: definiciones, teoremas y demostraciones $\varepsilon$-$\delta$ | [capítulo 1](material-docente/matematica/calculo-diferencial/libro/capitulos/01-limite.tex) |
 | Gráficos vectoriales con TikZ y pgfplots | presentaciones de `material-docente/` |
 | Cajas con `tcolorbox` (definición, ejemplo resuelto, error común, pruébalo tú) | presentaciones de `material-docente/` |
 | Animación por capas en Beamer (`\uncover`, `\only`, overlays) | presentaciones de `material-docente/` |
@@ -20,9 +23,11 @@ Ordenado por área y tema. Dentro de cada tema, los documentos se separan por ti
 
 ### Matemática · Cálculo diferencial
 
-| Clase | Tema | Presentación |
-|---|---|---|
-| 01 | ¿Qué es un límite? Idea intuitiva, límites laterales y definición formal $\varepsilon$-$\delta$ | [PDF](material-docente/matematica/calculo-diferencial/presentaciones/01-limite.pdf) · [código](material-docente/matematica/calculo-diferencial/presentaciones/01-limite.tex) |
+Libro: **Cálculo Diferencial** · [PDF](material-docente/matematica/calculo-diferencial/libro/libro.pdf) · [código](material-docente/matematica/calculo-diferencial/libro/libro.tex)
+
+| Clase | Tema | Presentación | Guía | Capítulo del libro |
+|---|---|---|---|---|
+| 01 | El límite de una función: idea intuitiva, límites laterales y definición formal $\varepsilon$-$\delta$ | [PDF](material-docente/matematica/calculo-diferencial/presentaciones/01-limite.pdf) · [código](material-docente/matematica/calculo-diferencial/presentaciones/01-limite.tex) | [PDF](material-docente/matematica/calculo-diferencial/guias/01-limite.pdf) · [código](material-docente/matematica/calculo-diferencial/guias/01-limite.tex) | [código](material-docente/matematica/calculo-diferencial/libro/capitulos/01-limite.tex) |
 
 ## Estructura
 
@@ -33,6 +38,7 @@ documentos-profesionales-latex/
 ├── estilo/                    paquetes y tema propios + logo
 │   ├── profejorge.sty
 │   ├── beamerthemeprofejorge.sty
+│   ├── profejorge-libro.sty
 │   └── logoprofejorge.png
 └── material-docente/
     └── <area>/<tema>/

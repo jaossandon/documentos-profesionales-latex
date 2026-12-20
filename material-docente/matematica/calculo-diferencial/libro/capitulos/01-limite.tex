@@ -1,0 +1,833 @@
+% ============================================================
+%  Capítulo 1 - El límite de una función
+%  Se incluye desde libro.tex con \input{capitulos/01-limite}
+% ============================================================
+\chapter{El límite de una función}
+
+\begin{tcolorbox}[enhanced,colback=limaclaro!35!white,colframe=limaclaro!35!white,arc=2pt,fontupper=\small]
+  {\color{verdeosc}\textbf{Al terminar este capítulo podrás:}}
+  \begin{itemize}[leftmargin=*]
+    \item explicar con tus palabras qué significa que $f(x)$ se acerque a un número $L$;
+    \item estimar límites con tablas de valores y con gráficos, y reconocer cuándo esas estimaciones engañan;
+    \item calcular límites laterales y decidir si un límite existe;
+    \item reconocer las tres formas típicas en que un límite no existe;
+    \item enunciar la definición formal $\varepsilon$-$\delta$, interpretarla geométricamente y usarla para demostrar límites;
+    \item demostrar que el límite, cuando existe, es único.
+  \end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+\section{Dos problemas que piden un límite}
+% ============================================================
+El cálculo diferencial nació para responder dos preguntas que, a primera vista, parecen distintas: ¿cuál es la velocidad de un objeto \textbf{en un instante}? y ¿cuál es la recta \textbf{tangente} a una curva en un punto? Ambas llevan al mismo obstáculo, y la herramienta para superarlo es el límite.
+
+\subsection{La velocidad en un instante}
+\begin{conecta}
+  El velocímetro de un auto marca \textbf{80 km/h} en un instante. Pero en un instante el auto no recorre distancia ni pasa tiempo, así que la fórmula ``distancia dividida por tiempo'' daría $\frac{0}{0}$. ¿De dónde sale entonces ese número?
+\end{conecta}
+
+Supongamos que una piedra cae desde lo alto de un edificio y que, despreciando el roce del aire, la distancia recorrida después de $t$ segundos es aproximadamente
+$$
+  s(t)=5t^2 \quad \text{(metros)}.
+$$
+La \textbf{velocidad media} entre los instantes $t=1$ y $t=1+h$ es la distancia recorrida dividida por el tiempo transcurrido:
+$$
+  v_{\text{media}}=\frac{s(1+h)-s(1)}{h}.
+$$
+No podemos usar $h=0$, porque obtendríamos $\frac{0}{0}$. Pero sí podemos usar intervalos cada vez más cortos:
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{c|ccc}
+    Intervalo & $[1;\ 1{,}1]$ & $[1;\ 1{,}01]$ & $[1;\ 1{,}001]$\\\hline
+    $h$ (s) & $0{,}1$ & $0{,}01$ & $0{,}001$\\
+    $v_{\text{media}}$ (m/s) & $10{,}5$ & $10{,}05$ & $10{,}005$\\
+  \end{tabular}
+\end{center}
+
+Por ejemplo, con $h=0{,}1$:
+$$
+  v_{\text{media}}=\frac{5(1{,}1)^2-5(1)^2}{0{,}1}=\frac{6{,}05-5}{0{,}1}=10{,}5 .
+$$
+Mientras más corto es el intervalo, más se acerca la velocidad media a $10$ m/s. Ese valor al que se acercan las velocidades medias es lo que llamamos \textbf{velocidad instantánea} en $t=1$. Para calcularlo no ``llegamos'' a $h=0$: observamos hacia dónde van los valores cuando $h$ se acerca a $0$.
+
+\begin{center}
+  \begin{tikzpicture}
+    \draw[gris,line width=1pt,-{Stealth}] (0,0) -- (11,0) node[right,font=\small]{tiempo};
+    \fill[verdeosc] (0,0) circle (2.5pt) node[above,font=\small]{$t=1$};
+    \draw[azul,line width=4pt] (0,-0.45) -- (8,-0.45) node[right,font=\small,text=verdeosc]{$h=0{,}1$ s};
+    \draw[turquesa,line width=4pt] (0,-0.9) -- (3,-0.9) node[right,font=\small,text=verdeosc]{$h=0{,}01$ s};
+    \draw[lima,line width=4pt] (0,-1.35) -- (0.9,-1.35) node[right,font=\small,text=verdeosc]{$h=0{,}001$ s};
+    \draw[verdeosc,line width=4pt] (0,-1.8) -- (0.15,-1.8) node[right,font=\small,text=verdeosc]{$h\to 0$: la velocidad \textbf{en el instante}};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{La recta tangente}
+El segundo problema es geométrico. Queremos la recta que ``toca'' a la parábola $y=x^2$ en el punto $P=(1,1)$. Para trazar una recta necesitamos dos puntos, pero la tangente solo nos da uno. La idea es tomar un segundo punto $Q=(1+h,(1+h)^2)$ sobre la curva y trazar la \textbf{recta secante} $PQ$, cuya pendiente es
+$$
+  m_{PQ}=\frac{(1+h)^2-1}{h}.
+$$
+Cuando $Q$ se desliza por la curva hacia $P$, las secantes giran y se acercan a una posición límite: la tangente.
+
+\begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[ejes, width=9cm, height=7cm,
+        xmin=-0.3, xmax=2.4, ymin=-0.6, ymax=4.6,
+        xtick={1}, ytick={1}, samples=60]
+      \addplot[turquesa, line width=1.6pt, domain=-0.2:2.1] {x^2};
+      \addplot[azul!45, line width=1pt, domain=0.2:2.3] {3*(x-1)+1};
+      \addplot[azul!75, line width=1pt, domain=0.2:2.3] {2.5*(x-1)+1};
+      \addplot[azul, line width=1pt, domain=0.2:2.3] {2.1*(x-1)+1};
+      \addplot[lima, line width=1.8pt, domain=0.2:2.3] {2*(x-1)+1};
+      \node[lleno] at (axis cs:1,1) {};
+      \node[izq] at (axis cs:2,4) {};
+      \node[izq] at (axis cs:1.5,2.25) {};
+      \node[izq] at (axis cs:1.1,1.21) {};
+      \node[font=\small,text=verdeosc] at (axis cs:0.82,1.32) {$P$};
+      \node[font=\small,text=azul] at (axis cs:1.85,4.15) {$Q$};
+      \node[font=\small,text=lima!70!black] at (axis cs:2.05,2.55) {tangente};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\begin{pruebalo}
+  Calcula $m_{PQ}$ para $h=0{,}1$, $h=0{,}01$ y $h=0{,}001$. ¿A qué número se acercan las pendientes?
+\end{pruebalo}
+
+Con $h=0{,}1$ resulta $m_{PQ}=\frac{1{,}21-1}{0{,}1}=2{,}1$; con $h=0{,}01$, $m_{PQ}=2{,}01$; con $h=0{,}001$, $m_{PQ}=2{,}001$. Las pendientes se acercan a $2$, y la tangente es la recta de pendiente $2$ que pasa por $(1,1)$, es decir, $y=2x-1$.
+
+\begin{ideaclave}
+  En los dos problemas aparece una expresión que \textbf{no se puede evaluar} en el punto que nos interesa (daría $\frac{0}{0}$), pero cuyos valores \textbf{se acercan} a un número cuando nos acercamos a ese punto. Ese número es el \textbf{límite}. Este capítulo está dedicado a precisar esta idea.
+\end{ideaclave}
+
+% ============================================================
+\section{Herramientas previas: valor absoluto y distancia}
+% ============================================================
+Para hablar con precisión de ``acercarse'' necesitamos medir distancias en la recta numérica. La herramienta es el valor absoluto.
+
+\begin{definicion}
+  El \textbf{valor absoluto} de un número real $x$ es
+  $$
+    |x|=\begin{cases} x, & x\geq 0\\ -x, & x<0 \end{cases}
+  $$
+  La \textbf{distancia} entre dos números $p$ y $q$ es $|p-q|$.
+\end{definicion}
+
+\begin{center}
+  \begin{tikzpicture}
+    \draw[verdeosc,-{Stealth}] (-0.3,0) -- (7.3,0);
+    \fill[verdeosc] (1.5,0) circle (2pt) node[below=3pt]{$q$};
+    \fill[verdeosc] (5.5,0) circle (2pt) node[below=3pt]{$p$};
+    \draw[decorate,decoration={brace,amplitude=6pt},lima,thick] (1.5,0.15) -- (5.5,0.15) node[midway,above=6pt,text=verdeosc]{$|p-q|$};
+  \end{tikzpicture}
+\end{center}
+
+\begin{ojo}
+  $|-x|$ no es ``$x$ con el signo cambiado'': es la distancia de $-x$ al cero. Por ejemplo, $|-5|=5$ y $|3-7|=|-4|=4$. Fíjate que $|p-q|=|q-p|$: la distancia de $p$ a $q$ es la misma que de $q$ a $p$.
+\end{ojo}
+
+\begin{propiedades}
+  Para todos los números reales $x$, $y$ y todo $r>0$:
+  \begin{enumerate}
+    \item $|x|\geq 0$, y $|x|=0$ solo si $x=0$.
+    \item $|xy|=|x|\,|y|$ \quad y \quad $\left|\dfrac{x}{y}\right|=\dfrac{|x|}{|y|}$ si $y\neq 0$.
+    \item $|x|<r \iff -r<x<r$.
+    \item $|x-a|<r \iff a-r<x<a+r$.
+    \item \textbf{Desigualdad triangular:} $|x+y|\leq|x|+|y|$.
+  \end{enumerate}
+\end{propiedades}
+
+La propiedad 4 es la que más usaremos. Dice que los $x$ que están a distancia menor que $r$ de $a$ forman el intervalo abierto $\left]a-r,\ a+r\right[$, centrado en $a$ y de radio $r$.
+
+\begin{center}
+  \begin{tikzpicture}
+    \draw[verdeosc,-{Stealth}] (-0.3,0) -- (8.3,0);
+    \fill[azul,opacity=0.18] (2,-0.25) rectangle (6,0.25);
+    \draw[azul,thick] (2,0) circle (3pt);
+    \draw[azul,thick] (6,0) circle (3pt);
+    \fill[verdeosc] (4,0) circle (2pt);
+    \node[below=6pt] at (2,0) {$a-r$};
+    \node[below=6pt] at (4,0) {$a$};
+    \node[below=6pt] at (6,0) {$a+r$};
+    \draw[decorate,decoration={brace,amplitude=5pt},azul,thick] (4,0.35) -- (6,0.35) node[midway,above=5pt,font=\small]{$r$};
+  \end{tikzpicture}
+\end{center}
+
+Si además pedimos $0<|x-a|$, estamos excluyendo el punto $x=a$. El conjunto
+$$
+  \{\,x : 0<|x-a|<r\,\}=\left]a-r,\ a\right[\ \cup\ \left]a,\ a+r\right[
+$$
+se llama \textbf{entorno reducido} de $a$: son los puntos cercanos a $a$, pero distintos de $a$.
+
+\begin{ejemplo}[desigualdades con valor absoluto]
+  \paso{a)} Resolver $|x-3|<0{,}5$. Por la propiedad 4: $3-0{,}5<x<3+0{,}5$, o sea $2{,}5<x<3{,}5$.
+
+  \paso{b)} Resolver $|2x+4|<6$. Factorizamos: $|2x+4|=|2(x+2)|=2|x+2|$. Entonces
+  $$
+    2|x+2|<6 \iff |x+2|<3 \iff -3<x+2<3 \iff -5<x<1 .
+  $$
+
+  \paso{c)} Si $|x-2|<1$, ¿entre qué valores está $|x+2|$? De $|x-2|<1$ se obtiene $1<x<3$; sumando $2$, $3<x+2<5$. Como $x+2$ es positivo, $|x+2|=x+2$ y por lo tanto $3<|x+2|<5$.
+\end{ejemplo}
+
+\begin{ideaclave}
+  La parte c) es un tipo de razonamiento que usaremos mucho: \textbf{si $x$ está cerca de $a$, podemos acotar otras expresiones que dependen de $x$}. Lo necesitaremos en las demostraciones de la sección~\ref{sec:demostraciones}.
+\end{ideaclave}
+
+% ============================================================
+\section{Acercarse con tablas de valores}
+% ============================================================
+Volvamos a una función que no está definida en un punto:
+$$
+  f(x)=\frac{x^2-1}{x-1}.
+$$
+En $x=1$ obtenemos $\frac{0}{0}$, así que $1$ no pertenece al dominio de $f$.
+
+\begin{ojo}
+  $\frac{0}{0}$ \textbf{no} es $0$, ni $1$, ni ``no existe''. Es una \textbf{indeterminación}: la expresión no dice nada por sí sola, y hay que investigar más. En este capítulo veremos funciones que dan $\frac{0}{0}$ y cuyos límites son $2$, $\frac{1}{4}$ o $1$.
+\end{ojo}
+
+Calculamos $f(x)$ para valores de $x$ cada vez más cercanos a $1$, por la \cizq{\textbf{izquierda}} ($x<1$) y por la \cder{\textbf{derecha}} ($x>1$):
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{c|cccc|cccc}
+    $x$ & \cizq{$0{,}9$} & \cizq{$0{,}99$} & \cizq{$0{,}999$} & \cizq{$0{,}9999$} & \cder{$1{,}0001$} & \cder{$1{,}001$} & \cder{$1{,}01$} & \cder{$1{,}1$}\\\hline
+    $f(x)$ & $1{,}9$ & $1{,}99$ & $1{,}999$ & $1{,}9999$ & $2{,}0001$ & $2{,}001$ & $2{,}01$ & $2{,}1$\\
+  \end{tabular}
+\end{center}
+
+Por ejemplo, $f(0{,}9)=\dfrac{0{,}81-1}{0{,}9-1}=\dfrac{-0{,}19}{-0{,}1}=1{,}9$. Por ambos lados, mientras más cerca está $x$ de $1$, más cerca está $f(x)$ de $2$. Decimos que el límite de $f(x)$ cuando $x$ tiende a $1$ es $2$.
+
+\begin{ejemplo}[un límite trigonométrico]
+  Estimar $\displaystyle\lim_{x\to 0}\frac{\sin x}{x}$, con $x$ en radianes.
+
+  La función es par: $\frac{\sin(-x)}{-x}=\frac{-\sin x}{-x}=\frac{\sin x}{x}$. Por eso basta calcular para $x>0$; por la izquierda los valores son los mismos.
+  \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{c|ccccc}
+      $x$ & $1$ & $0{,}5$ & $0{,}1$ & $0{,}05$ & $0{,}01$\\\hline
+      $\frac{\sin x}{x}$ & $0{,}841471$ & $0{,}958851$ & $0{,}998334$ & $0{,}999583$ & $0{,}999983$\\
+    \end{tabular}
+  \end{center}
+  Los valores se acercan a $1$. Estimamos $\displaystyle\lim_{x\to 0}\frac{\sin x}{x}=1$. Este límite es fundamental para derivar funciones trigonométricas; lo demostraremos en un capítulo posterior.
+\end{ejemplo}
+
+\subsection{Cuando las tablas engañan}
+Una tabla es una herramienta de \textbf{exploración}, no una demostración. Mira este caso.
+
+\begin{ejemplo}[una tabla mal elegida]
+  Estimar $\displaystyle\lim_{x\to 0}\sin\!\left(\frac{\pi}{x}\right)$.
+
+  Si probamos con $x=1;\ 0{,}1;\ 0{,}01;\ 0{,}001$, obtenemos $\sin(\pi)$, $\sin(10\pi)$, $\sin(100\pi)$, $\sin(1000\pi)$, y todos valen $0$. La tabla sugiere que el límite es $0$.
+
+  Pero si probamos con $x=\frac{2}{5};\ \frac{2}{9};\ \frac{2}{13};\ \dots$ (es decir, $x=\frac{2}{4k+1}$), obtenemos $\sin\!\left(\frac{5\pi}{2}\right)=1$, $\sin\!\left(\frac{9\pi}{2}\right)=1$, \dots\ Y con $x=\frac{2}{3};\ \frac{2}{7};\ \frac{2}{11};\ \dots$ obtenemos siempre $-1$.
+
+  Hay valores de $x$ tan cerca de $0$ como queramos donde la función vale $0$, otros donde vale $1$ y otros donde vale $-1$. El límite \textbf{no existe}. La primera tabla nos engañó porque elegimos, sin querer, justo los puntos donde la función se anula.
+\end{ejemplo}
+
+\begin{ojo}
+  Otro riesgo es el redondeo de la calculadora. Si calculas $\frac{\sqrt{x+9}-3}{x}$ con $x=10^{-12}$, muchas calculadoras muestran $0$, aunque el límite es $\frac{1}{6}$. Usa valores ``razonablemente'' pequeños ($0{,}1$; $0{,}01$; $0{,}001$) y desconfía de resultados extraños.
+\end{ojo}
+
+% ============================================================
+\section{Acercarse con el gráfico}
+% ============================================================
+Para $x\neq 1$ podemos simplificar la función de la sección anterior:
+$$
+  f(x)=\frac{x^2-1}{x-1}=\frac{(x-1)(x+1)}{x-1}=x+1 .
+$$
+La simplificación es válida solo porque $x\neq 1$ (no se puede cancelar un factor que vale cero). Por eso la gráfica de $f$ es la recta $y=x+1$ \textbf{con un hueco} en el punto $(1,2)$.
+
+\begin{minipage}[c]{0.5\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[ejes, width=7cm, height=5.6cm,
+        xmin=-0.5, xmax=2.6, ymin=-0.3, ymax=3.6,
+        xtick={1}, ytick={2}]
+      \addplot[turquesa, line width=1.6pt, domain=-0.5:2.4] {x+1};
+      \addplot[gris, dashed] coordinates {(1,0) (1,2)};
+      \addplot[gris, dashed] coordinates {(0,2) (1,2)};
+      \node[izq] at (axis cs:0.6,1.6) {};
+      \node[der] at (axis cs:1.4,2.4) {};
+      \node[hueco] at (axis cs:1,2) {};
+    \end{axis}
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+  Imagina dos puntos que recorren la gráfica: el \cizq{punto azul} se acerca a $x=1$ por la izquierda y el \cder{punto verde} por la derecha. Sus alturas se acercan a $y=2$, aunque ninguno de los dos llega nunca al hueco. Escribimos
+  $$
+    \lim_{x\to 1}\frac{x^2-1}{x-1}=2 .
+  $$
+\end{minipage}
+
+\subsection{Lo que pasa en $x=a$ no importa}
+El límite describe lo que hace $f$ \textbf{cerca} de $a$, nunca \textbf{en} $a$. En los tres gráficos siguientes la curva es la misma, salvo en el punto $x=a$, y en los tres el límite cuando $x\to a$ es $L$.
+
+\begin{center}
+  \begin{tikzpicture}[scale=0.7]
+    \foreach \k/\titulo in {0/{$f(a)$ no existe},1/{$f(a)\neq L$},2/{$f(a)=L$}}{
+      \begin{scope}[xshift=\k*4.8cm]
+        \draw[-{Stealth},verdeosc] (-0.2,0) -- (3.6,0) node[right]{\small $x$};
+        \draw[-{Stealth},verdeosc] (0,-0.2) -- (0,3.2) node[above]{\small $y$};
+        \draw[turquesa,line width=1.4pt] plot[smooth,domain=0.2:3.4] (\x,{0.6+0.25*(\x-1)^2+0.3*\x});
+        \draw[gris,dashed] (1.8,0) node[below,verdeosc]{\small $a$} -- (1.8,1.3);
+        \draw[gris,dashed] (0,1.3) node[left,verdeosc]{\small $L$} -- (1.8,1.3);
+        \node[hueco] at (1.8,1.3) {};
+        \node[verdeosc,font=\small\bfseries] at (1.7,-0.8) {\titulo};
+      \end{scope}
+    }
+    \node[lleno] at (4.8+1.8,2.6) {};
+    \node[lleno] at (9.6+1.8,1.3) {};
+  \end{tikzpicture}
+\end{center}
+
+\begin{ojo}
+  Confundir $\displaystyle\lim_{x\to a}f(x)$ con $f(a)$. Pueden coincidir (tercer gráfico) y en ese caso la función se llama \textbf{continua} en $a$, un concepto que estudiaremos más adelante. Pero en general son cosas distintas: una describe el comportamiento cerca del punto y la otra el valor en el punto.
+\end{ojo}
+% ============================================================
+\section{La idea de límite}
+% ============================================================
+Reunimos lo que hemos observado en una primera definición, todavía en palabras.
+
+\begin{definicion}
+  Sea $f$ una función definida en un entorno reducido de $a$ (es decir, cerca de $a$, aunque tal vez no en $a$). Decimos que el \textbf{límite} de $f(x)$ cuando $x$ tiende a $a$ es $L$, y escribimos
+  $$
+    \lim_{x\to a}f(x)=L ,
+  $$
+  si los valores de $f(x)$ se acercan tanto como queramos a $L$ cuando tomamos $x$ suficientemente cerca de $a$, pero distinto de $a$.
+\end{definicion}
+
+\begin{formula}
+  $\lim$: abreviatura de ``límite''.\\
+  $x\to a$: $x$ \textbf{se acerca} a $a$; se lee ``$x$ tiende a $a$''.\\
+  $f(x)$: la función que estudiamos.\\
+  $L$: el número al que se acercan los valores de $f(x)$.\\
+  Se lee: ``el límite de $f$ de $x$ cuando $x$ tiende a $a$ es $L$''.
+\end{formula}
+
+Otra notación frecuente es $f(x)\to L$ cuando $x\to a$.
+
+\subsection{Límites laterales}
+A veces una función se comporta de manera distinta a cada lado de $a$. Por eso conviene acercarse por un solo lado.
+
+\begin{definicion}
+  \begin{itemize}[leftmargin=*]
+    \item $\displaystyle\lim_{x\to a^{-}}f(x)=L$ (\textbf{límite por la izquierda}) si $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$ con valores \textbf{menores} que $a$.
+    \item $\displaystyle\lim_{x\to a^{+}}f(x)=L$ (\textbf{límite por la derecha}) si $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$ con valores \textbf{mayores} que $a$.
+  \end{itemize}
+\end{definicion}
+
+\begin{center}
+  \begin{tikzpicture}
+    \draw[verdeosc,-{Stealth}] (-0.2,0) -- (7.2,0) node[right]{$x$};
+    \fill[verdeosc] (3.5,0) circle (2.5pt) node[below=4pt]{$a$};
+    \foreach \t/\c in {1.2/0.35,2.1/0.55,2.7/0.75,3.2/0.95}{\fill[azul,opacity=\c] (\t,0) circle (2pt);}
+    \draw[azul,-{Stealth[length=3mm]},line width=2pt] (0.3,0.4) -- (3.2,0.4);
+    \node[azul,font=\small] at (1.6,0.8) {$x\to a^{-}$};
+    \foreach \t/\c in {5.8/0.35,4.9/0.55,4.3/0.75,3.8/0.95}{\fill[lima,opacity=\c] (\t,0) circle (2pt);}
+    \draw[lima,-{Stealth[length=3mm]},line width=2pt] (6.7,0.4) -- (3.8,0.4);
+    \node[lima!70!black,font=\small] at (5.4,0.8) {$x\to a^{+}$};
+  \end{tikzpicture}
+\end{center}
+
+\begin{ojo}
+  $a^{-}$ \textbf{no} significa ``$a$ negativo''. Si $a=3$, $x\to 3^{-}$ significa $x=2{,}9;\ 2{,}99;\ 2{,}999;\ \dots$ y $x\to 3^{+}$ significa $x=3{,}1;\ 3{,}01;\ 3{,}001;\ \dots$
+\end{ojo}
+
+La relación entre el límite y los límites laterales es la siguiente; la demostraremos cuando tengamos la definición formal.
+
+\begin{teorema}[: límite y límites laterales]
+  $$
+    \lim_{x\to a}f(x)=L
+    \quad\Longleftrightarrow\quad
+    \lim_{x\to a^{-}}f(x)=L \quad\text{y}\quad \lim_{x\to a^{+}}f(x)=L .
+  $$
+  Es decir, el límite existe si y solo si \textbf{los dos laterales existen} y \textbf{son iguales}.
+\end{teorema}
+
+\begin{ejemplo}[una función a trozos]
+  \begin{minipage}[c]{0.56\linewidth}
+    Calcular $\displaystyle\lim_{x\to 2}f(x)$ si
+    $$
+      f(x)=\begin{cases}x^2, & x<2\\ 6-x, & x\geq 2\end{cases}
+    $$
+    \paso{1)} Por la izquierda ($x<2$) se usa el trozo $x^2$, que se acerca a $2^2=\cizq{4}$.
+
+    \paso{2)} Por la derecha ($x>2$) se usa el trozo $6-x$, que se acerca a $6-2=\cder{4}$.
+
+    \paso{3)} Los laterales son iguales: \resultado{\lim_{x\to 2}f(x)=4}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.4\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[ejes, width=5.4cm, height=4.4cm,
+          xmin=-0.5, xmax=5.5, ymin=-0.5, ymax=5.5,
+          xtick={2}, ytick={4}, samples=60]
+        \addplot[azul, line width=1.5pt, domain=0:2] {x^2};
+        \addplot[lima, line width=1.5pt, domain=2:5.3] {6-x};
+        \node[lleno] at (axis cs:2,4) {};
+        \addplot[gris,dashed] coordinates {(2,0) (2,4)};
+        \addplot[gris,dashed] coordinates {(0,4) (2,4)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+\end{ejemplo}
+
+\begin{ejemplo}[valor absoluto]
+  Estudiar $\displaystyle\lim_{x\to 0}\frac{|x|}{x}$.
+
+  Si $x>0$, entonces $|x|=x$ y $\frac{|x|}{x}=1$. Si $x<0$, entonces $|x|=-x$ y $\frac{|x|}{x}=-1$. Por lo tanto
+  $$
+    \lim_{x\to 0^{-}}\frac{|x|}{x}=-1, \qquad \lim_{x\to 0^{+}}\frac{|x|}{x}=1 .
+  $$
+  Los laterales existen pero son distintos, así que $\displaystyle\lim_{x\to 0}\frac{|x|}{x}$ \textbf{no existe}.
+\end{ejemplo}
+
+\begin{ejemplo}[la función parte entera]
+  La \textbf{parte entera} $\lfloor x\rfloor$ es el mayor número entero menor o igual que $x$. Por ejemplo, $\lfloor 2{,}7\rfloor=2$, $\lfloor 3\rfloor=3$ y $\lfloor -0{,}5\rfloor=-1$. Estudiar $\displaystyle\lim_{x\to 3}\lfloor x\rfloor$.
+
+  Si $2\leq x<3$, entonces $\lfloor x\rfloor=2$; si $3\leq x<4$, entonces $\lfloor x\rfloor=3$. Así
+  $$
+    \lim_{x\to 3^{-}}\lfloor x\rfloor=2, \qquad \lim_{x\to 3^{+}}\lfloor x\rfloor=3 ,
+  $$
+  y el límite no existe. En cambio, $\displaystyle\lim_{x\to 2{,}5}\lfloor x\rfloor=2$, porque cerca de $2{,}5$ la función vale constantemente $2$. En general, el límite de $\lfloor x\rfloor$ existe en todo número que no es entero.
+\end{ejemplo}
+
+\begin{pruebalo}
+  Si $g(x)=\begin{cases}x+1, & x<3\\ 2x-3, & x\geq 3\end{cases}$, ¿existe $\displaystyle\lim_{x\to 3}g(x)$?
+\end{pruebalo}
+
+Por la izquierda, $x+1\to 4$; por la derecha, $2x-3\to 3$. Como $4\neq 3$, el límite no existe. Observa que $g(3)=3$ existe: que la función esté definida en el punto no garantiza que el límite exista.
+
+% ============================================================
+\section{¿Cuándo no existe el límite?}
+% ============================================================
+Hay tres situaciones típicas en que el límite no existe.
+
+\begin{center}
+  \begin{minipage}[t]{0.32\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[ejes, width=5.2cm, height=4.4cm,
+          xmin=-0.5, xmax=4.2, ymin=-0.3, ymax=4.2,
+          xtick={2}, ytick={1,3}]
+        \addplot[turquesa, line width=1.5pt, domain=-0.3:2] {1};
+        \addplot[turquesa, line width=1.5pt, domain=2:4] {3};
+        \node[lleno] at (axis cs:2,1) {};
+        \node[hueco] at (axis cs:2,3) {};
+      \end{axis}
+    \end{tikzpicture}
+
+    \paso{1. Salto}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[ejes, width=5.2cm, height=4.4cm,
+          xmin=-3, xmax=3, ymin=-0.5, ymax=8,
+          xtick={-2,2}, ytick={2,4,6}, samples=150]
+        \addplot[turquesa, line width=1.5pt, domain=-3:-0.36] {1/x^2};
+        \addplot[turquesa, line width=1.5pt, domain=0.36:3] {1/x^2};
+      \end{axis}
+    \end{tikzpicture}
+
+    \paso{2. Crece sin parar}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[ejes, width=5.2cm, height=4.4cm,
+          xmin=-0.5, xmax=0.5, ymin=-1.4, ymax=1.4,
+          xtick=\empty, ytick={-1,1}, samples=1500]
+        \addplot[turquesa, line width=0.6pt, domain=0.005:0.5] {sin(deg(1/x))};
+        \addplot[turquesa, line width=0.6pt, domain=-0.5:-0.005] {sin(deg(1/x))};
+      \end{axis}
+    \end{tikzpicture}
+
+    \paso{3. Oscila}
+  \end{minipage}
+\end{center}
+
+\paragraph{1. Salto.} Los dos límites laterales existen, pero son distintos. Es lo que ocurre con $\frac{|x|}{x}$ y con $\lfloor x\rfloor$ en los enteros. La gráfica ``salta'' de una altura a otra.
+
+\paragraph{2. La función crece sin parar.} Considera $f(x)=\frac{1}{x^2}$ cerca de $0$:
+\begin{center}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{c|cccc}
+    $x$ & $\pm 0{,}1$ & $\pm 0{,}01$ & $\pm 0{,}001$ & $\pm 0{,}0001$\\\hline
+    $\frac{1}{x^2}$ & $100$ & $10\,000$ & $1\,000\,000$ & $100\,000\,000$\\
+  \end{tabular}
+\end{center}
+Los valores no se acercan a ningún número: superan cualquier cota. Se escribe $\displaystyle\lim_{x\to 0}\frac{1}{x^2}=+\infty$ para describir este comportamiento, y la recta $x=0$ se llama \textbf{asíntota vertical}.
+
+\begin{ojo}
+  $+\infty$ \textbf{no es un número real}. Escribir $\lim_{x\to 0}\frac{1}{x^2}=+\infty$ es una forma abreviada de decir que el límite \textbf{no existe} porque la función crece sin cota. Los límites infinitos se estudian en un capítulo posterior.
+\end{ojo}
+
+\paragraph{3. La función oscila.} Cerca de $0$, la función $\sin\!\left(\frac{1}{x}\right)$ sube y baja entre $-1$ y $1$ infinitas veces, cada vez más rápido. No se queda cerca de ningún valor. Ya vimos un caso análogo, $\sin\!\left(\frac{\pi}{x}\right)$, en la sección de tablas.
+
+% ============================================================
+\section{La definición formal}
+% ============================================================
+La definición intuitiva usa expresiones vagas: ``se acercan tanto como queramos'' y ``suficientemente cerca''. Durante el siglo XVIII los matemáticos usaron el cálculo con éxito apoyados en ideas de este tipo, pero la falta de precisión producía discusiones y errores. En el siglo XIX, Augustin-Louis Cauchy dio una formulación basada en desigualdades, y Karl Weierstrass la llevó a la forma con $\varepsilon$ y $\delta$ que usamos hoy. La idea central es reemplazar las palabras por \textbf{distancias}:
+\begin{itemize}
+  \item ``$f(x)$ está cerca de $L$'' se mide con $|f(x)-L|$;
+  \item ``$x$ está cerca de $a$'' se mide con $|x-a|$.
+\end{itemize}
+
+\subsection{El juego del desafío}
+Una buena manera de entender la definición es como un juego entre dos personas.
+
+\begin{minipage}[c]{0.52\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[ejes, width=7.2cm, height=5.8cm,
+        xmin=-0.3, xmax=5, ymin=-0.3, ymax=5.6,
+        xtick={2.5}, xticklabels={$a$},
+        ytick={2.6875}, yticklabels={$L$}, samples=80]
+      \fill[lima,opacity=0.22] (axis cs:-0.3,1.8875) rectangle (axis cs:5,3.4875);
+      \addplot[lima,dashed,thick] coordinates {(-0.3,3.4875) (5,3.4875)} node[pos=0.97,above,font=\scriptsize,text=verdeosc]{$L+\varepsilon$};
+      \addplot[lima,dashed,thick] coordinates {(-0.3,1.8875) (5,1.8875)} node[pos=0.97,below,font=\scriptsize,text=verdeosc]{$L-\varepsilon$};
+      \fill[azul,opacity=0.18] (axis cs:1.9028,-0.3) rectangle (axis cs:3.0972,5.6);
+      \addplot[azul,dashed,thick] coordinates {(1.9028,-0.3) (1.9028,5.6)};
+      \addplot[azul,dashed,thick] coordinates {(3.0972,-0.3) (3.0972,5.6)};
+      \node[font=\scriptsize,text=azul] at (axis cs:1.55,5.2) {$a-\delta$};
+      \node[font=\scriptsize,text=azul] at (axis cs:3.45,5.2) {$a+\delta$};
+      \addplot[turquesa, line width=1.6pt, domain=-0.2:4.8] {0.15*x^2+0.5*x+0.5};
+      \addplot[verdeosc, line width=3pt, domain=1.9028:3.0972] {0.15*x^2+0.5*x+0.5};
+      \node[hueco] at (axis cs:2.5,2.6875) {};
+    \end{axis}
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}
+  \begin{enumerate}
+    \item \textbf{El desafío.} Una persona elige un número $\varepsilon>0$, tan pequeño como quiera, y exige que $f(x)$ quede en la \textcolor{lima!70!black}{\textbf{banda horizontal}} $|f(x)-L|<\varepsilon$.
+    \item \textbf{La respuesta.} La otra persona debe encontrar un $\delta>0$ tal que, siempre que $x$ esté en la \textcolor{azul}{\textbf{banda vertical}} $0<|x-a|<\delta$...
+    \item ...el gráfico quede \textbf{dentro} de la banda horizontal.
+  \end{enumerate}
+\end{minipage}
+
+\medskip
+Si el desafío se vuelve más exigente (un $\varepsilon$ más pequeño), la banda horizontal se angosta y en general hay que responder con un $\delta$ más pequeño. El límite es $L$ cuando la segunda persona \textbf{gana siempre}: para \textbf{cada} $\varepsilon>0$, sin importar cuán pequeño sea, existe un $\delta>0$ que funciona.
+
+\subsection{De las palabras a los símbolos}
+\begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{m{6.2cm} >{\centering\arraybackslash}m{0.8cm} m{5.4cm}}
+    \toprule
+    \textbf{Idea intuitiva} & & \textbf{Lenguaje matemático}\\
+    \midrule
+    ``$f(x)$ se acerca \textbf{tanto como queramos} a $L$'' & $\Longrightarrow$ & para \textbf{todo} $\varepsilon>0$: $|f(x)-L|<\varepsilon$\\
+    ``cuando $x$ está \textbf{suficientemente cerca} de $a$'' & $\Longrightarrow$ & \textbf{existe} $\delta>0$: $|x-a|<\delta$\\
+    ``\textbf{pero distinto} de $a$'' & $\Longrightarrow$ & $0<|x-a|$\\
+    ``\textbf{cuando} ... \textbf{entonces} ...'' & $\Longrightarrow$ & si ... $\Rightarrow$ ...\\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{definicion}
+  Sea $f$ una función definida en un entorno reducido de $a$. Decimos que
+  $$
+    \lim_{x\to a}f(x)=L
+  $$
+  si para todo $\varepsilon>0$ existe un $\delta>0$ tal que
+  $$
+    0<|x-a|<\delta \quad\Longrightarrow\quad |f(x)-L|<\varepsilon .
+  $$
+  En símbolos:
+  $$
+    \forall\,\varepsilon>0 \quad \exists\,\delta>0 : \quad 0<|x-a|<\delta \ \Rightarrow\ |f(x)-L|<\varepsilon .
+  $$
+\end{definicion}
+
+\begin{formula}
+  $\forall$: ``para todo''. \quad $\exists$: ``existe''. \quad $\Rightarrow$: ``entonces''.\\
+  $\varepsilon$ (épsilon): la tolerancia exigida, es decir, qué tan cerca de $L$ debe estar $f(x)$.\\
+  $\delta$ (delta): la respuesta, es decir, qué tan cerca de $a$ debe estar $x$.\\
+  $0<|x-a|$: $x$ es distinto de $a$. \quad $|x-a|<\delta$: $x$ está entre $a-\delta$ y $a+\delta$.\\
+  $|f(x)-L|<\varepsilon$: $f(x)$ está entre $L-\varepsilon$ y $L+\varepsilon$.
+\end{formula}
+
+\begin{ojo}
+  El orden de los cuantificadores importa. ``Para todo $\varepsilon$ existe $\delta$'' significa que \textbf{primero} se fija $\varepsilon$ y \textbf{después} se elige $\delta$. Por eso $\delta$ casi siempre depende de $\varepsilon$ (y también de $a$). Si invirtiéramos el orden, ``existe $\delta$ tal que para todo $\varepsilon$...'', estaríamos pidiendo un único $\delta$ que sirva para todos los $\varepsilon$, lo cual es otra cosa.
+\end{ojo}
+
+\begin{ideaclave}
+  Si un $\delta$ funciona, cualquier $\delta'$ más pequeño también funciona, porque la condición $0<|x-a|<\delta'$ es más exigente. Por eso basta encontrar \textbf{un} $\delta$, no el mayor posible.
+\end{ideaclave}
+
+\subsection{Límites laterales en forma precisa}
+Los límites laterales se definen igual, mirando un solo lado de $a$:
+$$
+  \lim_{x\to a^{-}}f(x)=L \iff \forall\,\varepsilon>0\ \ \exists\,\delta>0 :\ a-\delta<x<a \ \Rightarrow\ |f(x)-L|<\varepsilon ,
+$$
+$$
+  \lim_{x\to a^{+}}f(x)=L \iff \forall\,\varepsilon>0\ \ \exists\,\delta>0 :\ a<x<a+\delta \ \Rightarrow\ |f(x)-L|<\varepsilon .
+$$
+Con estas definiciones podemos demostrar el teorema de la sección anterior.
+
+\begin{demostracion}
+  ($\Rightarrow$) Si $\lim_{x\to a}f(x)=L$, dado $\varepsilon>0$ existe $\delta>0$ tal que $0<|x-a|<\delta$ implica $|f(x)-L|<\varepsilon$. Los $x$ con $a-\delta<x<a$ y los $x$ con $a<x<a+\delta$ cumplen $0<|x-a|<\delta$, así que el mismo $\delta$ sirve para ambos laterales.
+
+  ($\Leftarrow$) Dado $\varepsilon>0$, el límite por la izquierda entrega un $\delta_1>0$ y el límite por la derecha entrega un $\delta_2>0$. Tomamos $\delta=\min\{\delta_1,\delta_2\}$. Si $0<|x-a|<\delta$, entonces $x$ está a la izquierda de $a$ (y a distancia menor que $\delta_1$) o a la derecha (y a distancia menor que $\delta_2$). En ambos casos $|f(x)-L|<\varepsilon$.
+\end{demostracion}
+% ============================================================
+\section{Demostrar un límite con la definición}\label{sec:demostraciones}
+% ============================================================
+Demostrar que $\lim_{x\to a}f(x)=L$ consiste en mostrar cómo encontrar, para cada $\varepsilon>0$, un $\delta$ adecuado. Se trabaja en dos etapas.
+
+\begin{enumerate}
+  \item \paso{Borrador (análisis).} Partimos de la meta $|f(x)-L|<\varepsilon$ y la transformamos hasta que aparezca $|x-a|$. Despejamos y descubrimos qué $\delta$ sirve.
+  \item \paso{Demostración (síntesis).} Fijamos un $\varepsilon>0$ cualquiera, declaramos el $\delta$ encontrado y probamos, paso a paso, que $0<|x-a|<\delta$ implica $|f(x)-L|<\varepsilon$.
+\end{enumerate}
+
+\begin{ojo}
+  El borrador \textbf{no} es la demostración. En el borrador vamos desde la meta hacia $\delta$; en la demostración recorremos el camino en sentido contrario, desde $\delta$ hasta la meta. Un texto que empieza con ``$|f(x)-L|<\varepsilon$'' y termina en ``$|x-a|<\delta$'' está razonando al revés.
+\end{ojo}
+
+\subsection{Funciones lineales}
+\begin{ejemplo}[un límite lineal]
+  Demostrar que $\displaystyle\lim_{x\to 3}(2x+1)=7$.
+
+  \paso{Borrador.} $|(2x+1)-7|=|2x-6|=2|x-3|$. Queremos
+  $$
+    2|x-3|<\varepsilon \iff |x-3|<\frac{\varepsilon}{2} .
+  $$
+  Elegimos \resultado{\delta=\frac{\varepsilon}{2}}
+
+  \paso{Demostración.} Sea $\varepsilon>0$ y sea $\delta=\frac{\varepsilon}{2}$. Si $0<|x-3|<\delta$, entonces
+  $$
+    |(2x+1)-7| = 2|x-3| < 2\delta = 2\cdot\frac{\varepsilon}{2} = \varepsilon .
+  $$
+  Como $\varepsilon$ era arbitrario, queda demostrado que $\lim_{x\to 3}(2x+1)=7$. \hfill$\blacksquare$
+\end{ejemplo}
+
+Comprobemos con números. Si $\varepsilon=0{,}1$, entonces $\delta=0{,}05$. Para $x=3{,}04$ se obtiene $2x+1=7{,}08$, y efectivamente $|7{,}08-7|=0{,}08<0{,}1$. La pendiente de la recta es $2$: por eso la banda vertical debe medir la mitad que la horizontal.
+
+\begin{teorema}[: límite de una función lineal]
+  Para todos los números reales $m$, $b$ y $a$:
+  $$
+    \lim_{x\to a}(mx+b)=ma+b .
+  $$
+\end{teorema}
+
+\begin{demostracion}
+  Si $m=0$, la función es constante igual a $b$ y $|f(x)-b|=0<\varepsilon$ para todo $x$; sirve cualquier $\delta$, por ejemplo $\delta=1$.
+
+  Si $m\neq 0$, sea $\varepsilon>0$ y sea $\delta=\frac{\varepsilon}{|m|}$. Si $0<|x-a|<\delta$, entonces
+  $$
+    |(mx+b)-(ma+b)| = |m(x-a)| = |m|\,|x-a| < |m|\cdot\frac{\varepsilon}{|m|} = \varepsilon .
+  $$
+\end{demostracion}
+
+En particular, $\lim_{x\to a}x=a$ y $\lim_{x\to a}c=c$ para toda constante $c$. Son los ladrillos con que, en el próximo capítulo, construiremos las reglas de cálculo de límites.
+
+\subsection{Cuando hay que simplificar}
+\begin{ejemplo}[el problema del inicio]
+  Demostrar que $\displaystyle\lim_{x\to 1}\frac{x^2-1}{x-1}=2$.
+
+  \paso{Borrador.} Como en la definición $x\neq 1$, podemos simplificar: $\frac{x^2-1}{x-1}=x+1$. La meta queda $|(x+1)-2|=|x-1|<\varepsilon$. Elegimos \resultado{\delta=\varepsilon}
+
+  \paso{Demostración.} Sea $\varepsilon>0$ y sea $\delta=\varepsilon$. Si $0<|x-1|<\delta$, entonces $x\neq 1$ y
+  $$
+    \left|\frac{x^2-1}{x-1}-2\right| = |(x+1)-2| = |x-1| < \delta = \varepsilon . \qquad\blacksquare
+  $$
+\end{ejemplo}
+
+\begin{ideaclave}
+  Aquí se ve para qué sirve la condición $0<|x-a|$ de la definición: como $x\neq 1$, el factor $x-1$ no es cero y se puede cancelar.
+\end{ideaclave}
+
+\subsection{Funciones no lineales: acotar un factor}
+En una función lineal, $|f(x)-L|$ es un múltiplo fijo de $|x-a|$. En las demás funciones aparece un factor que cambia con $x$, y hay que \textbf{acotarlo}.
+
+\begin{ejemplo}[una cuadrática]
+  Demostrar que $\displaystyle\lim_{x\to 2}x^2=4$.
+
+  \paso{Borrador.} $|x^2-4|=|x-2|\cdot|x+2|$. El factor $|x+2|$ depende de $x$. Pero si nos comprometemos a usar $\delta\leq 1$, entonces $|x-2|<1$, es decir $1<x<3$, y así $3<x+2<5$, de modo que $|x+2|<5$. En ese caso
+  $$
+    |x^2-4|<5|x-2| ,
+  $$
+  y basta pedir $|x-2|<\frac{\varepsilon}{5}$. Necesitamos las dos condiciones a la vez, así que elegimos
+  $$
+    \delta=\min\left\{1,\ \frac{\varepsilon}{5}\right\} .
+  $$
+
+  \paso{Demostración.} Sea $\varepsilon>0$ y $\delta=\min\left\{1,\frac{\varepsilon}{5}\right\}$. Supongamos $0<|x-2|<\delta$.
+  \begin{itemize}
+    \item Como $\delta\leq 1$: $|x-2|<1$, luego $1<x<3$ y $|x+2|<5$.
+    \item Como $\delta\leq\frac{\varepsilon}{5}$: $|x-2|<\frac{\varepsilon}{5}$.
+  \end{itemize}
+  Entonces
+  $$
+    |x^2-4| = |x-2|\cdot|x+2| < \frac{\varepsilon}{5}\cdot 5 = \varepsilon . \qquad\blacksquare
+  $$
+\end{ejemplo}
+
+\begin{recuerda}
+  $\min\{p,q\}$ es el \textbf{menor} de los dos números. Con $\delta=\min\{1,\frac{\varepsilon}{5}\}$ se cumplen a la vez $\delta\leq 1$ y $\delta\leq\frac{\varepsilon}{5}$.
+\end{recuerda}
+
+\begin{ojo}
+  Sin el mínimo la demostración falla. Con $\delta=\frac{\varepsilon}{5}$ y, por ejemplo, $\varepsilon=50$, tendríamos $\delta=10$ y podríamos tomar $x=11$: entonces $|x^2-4|=117$, que no es menor que $50$.
+\end{ojo}
+
+\begin{ejemplo}[un cociente]
+  Demostrar que $\displaystyle\lim_{x\to 2}\frac{1}{x}=\frac{1}{2}$.
+
+  \paso{Borrador.}
+  $$
+    \left|\frac{1}{x}-\frac{1}{2}\right| = \left|\frac{2-x}{2x}\right| = \frac{|x-2|}{2|x|} .
+  $$
+  Ahora el factor molesto es $\frac{1}{2|x|}$, que crece si $x$ se acerca a $0$. Si pedimos $\delta\leq 1$, entonces $1<x<3$, así que $2|x|>2$ y $\frac{1}{2|x|}<\frac{1}{2}$. En ese caso $\left|\frac{1}{x}-\frac{1}{2}\right|<\frac{|x-2|}{2}$, y basta $|x-2|<2\varepsilon$. Elegimos $\delta=\min\{1,\ 2\varepsilon\}$.
+
+  \paso{Demostración.} Sea $\varepsilon>0$ y $\delta=\min\{1,2\varepsilon\}$. Si $0<|x-2|<\delta$, entonces $x>1$, luego $2|x|>2$, y
+  $$
+    \left|\frac{1}{x}-\frac{1}{2}\right| = \frac{|x-2|}{2|x|} < \frac{|x-2|}{2} < \frac{2\varepsilon}{2} = \varepsilon . \qquad\blacksquare
+  $$
+\end{ejemplo}
+
+\begin{ejemplo}[una raíz]
+  Demostrar que $\displaystyle\lim_{x\to 4}\sqrt{x}=2$.
+
+  \paso{Borrador.} Multiplicamos y dividimos por el conjugado:
+  $$
+    |\sqrt{x}-2| = \left|\frac{(\sqrt{x}-2)(\sqrt{x}+2)}{\sqrt{x}+2}\right| = \frac{|x-4|}{\sqrt{x}+2} \leq \frac{|x-4|}{2} ,
+  $$
+  porque $\sqrt{x}\geq 0$ implica $\sqrt{x}+2\geq 2$. Para que $\sqrt{x}$ esté definida necesitamos $x\geq 0$; si pedimos $\delta\leq 4$, entonces $|x-4|<4$ implica $x>0$. Basta además $|x-4|<2\varepsilon$. Elegimos $\delta=\min\{4,\ 2\varepsilon\}$.
+
+  \paso{Demostración.} Sea $\varepsilon>0$ y $\delta=\min\{4,2\varepsilon\}$. Si $0<|x-4|<\delta$, entonces $x>0$ y
+  $$
+    |\sqrt{x}-2| = \frac{|x-4|}{\sqrt{x}+2} \leq \frac{|x-4|}{2} < \frac{2\varepsilon}{2} = \varepsilon . \qquad\blacksquare
+  $$
+\end{ejemplo}
+
+\subsection{Demostrar que un límite no existe}
+La definición también permite probar que un límite \textbf{no} existe. Para eso hay que negarla con cuidado.
+
+\begin{definicion}
+  $\displaystyle\lim_{x\to a}f(x)\neq L$ significa que \textbf{existe} un $\varepsilon>0$ tal que, \textbf{para todo} $\delta>0$, hay algún $x$ con $0<|x-a|<\delta$ y $|f(x)-L|\geq\varepsilon$.
+\end{definicion}
+
+En el lenguaje del juego: hay un desafío $\varepsilon$ que ningún $\delta$ logra cumplir, porque en toda banda vertical, por angosta que sea, hay un punto del gráfico que se escapa de la banda horizontal.
+
+\begin{ejemplo}[el salto de $|x|/x$]
+  Demostrar que $\displaystyle\lim_{x\to 0}\frac{|x|}{x}$ no existe.
+
+  Supongamos que el límite existe y vale $L$. Tomamos $\varepsilon=1$. Debería existir $\delta>0$ tal que $0<|x|<\delta$ implique $\left|\frac{|x|}{x}-L\right|<1$. Usamos dos puntos de la banda vertical:
+  \begin{itemize}
+    \item $x=\frac{\delta}{2}$: la función vale $1$, así que $|1-L|<1$;
+    \item $x=-\frac{\delta}{2}$: la función vale $-1$, así que $|-1-L|=|1+L|<1$.
+  \end{itemize}
+  Por la desigualdad triangular,
+  $$
+    2 = |(1-L)+(1+L)| \leq |1-L|+|1+L| < 1+1 = 2 ,
+  $$
+  es decir, $2<2$, lo cual es imposible. Por lo tanto el límite no existe. \hfill$\blacksquare$
+\end{ejemplo}
+
+\subsection{El límite es único}
+Hasta ahora hemos hablado de \textbf{el} límite, como si una función no pudiera acercarse a dos números distintos a la vez. La intuición lo sugiere, pero hay que demostrarlo.
+
+\begin{teorema}[: unicidad del límite]
+  Si $\displaystyle\lim_{x\to a}f(x)=L$ y $\displaystyle\lim_{x\to a}f(x)=M$, entonces $L=M$.
+\end{teorema}
+
+\begin{demostracion}
+  Supongamos que $L\neq M$ y sea $\varepsilon=\frac{|L-M|}{2}>0$. Como el límite es $L$, existe $\delta_1>0$ tal que $0<|x-a|<\delta_1$ implica $|f(x)-L|<\varepsilon$. Como el límite es $M$, existe $\delta_2>0$ tal que $0<|x-a|<\delta_2$ implica $|f(x)-M|<\varepsilon$. Tomemos un $x$ con $0<|x-a|<\min\{\delta_1,\delta_2\}$; para ese $x$ se cumplen ambas desigualdades. Por la desigualdad triangular,
+  $$
+    |L-M| = |(L-f(x))+(f(x)-M)| \leq |f(x)-L|+|f(x)-M| < \varepsilon+\varepsilon = |L-M| ,
+  $$
+  es decir, $|L-M|<|L-M|$, lo cual es imposible. Por lo tanto $L=M$.
+\end{demostracion}
+
+\begin{ideaclave}
+  La idea geométrica es simple: si $L$ y $M$ fueran distintos, podríamos dibujar dos bandas horizontales que no se tocan, una alrededor de $L$ y otra alrededor de $M$. Cerca de $a$, el gráfico tendría que estar dentro de las dos a la vez, y eso es imposible.
+\end{ideaclave}
+
+% ============================================================
+\section{Resumen del capítulo}
+% ============================================================
+\begin{importante}
+  \begin{itemize}
+    \item $\displaystyle\lim_{x\to a}f(x)=L$ significa que $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$, con $x\neq a$.
+    \item El límite describe lo que pasa \textbf{cerca} de $a$, no \textbf{en} $a$: $f(a)$ puede no existir o ser distinto de $L$.
+    \item El límite existe si y solo si los dos \textbf{laterales} existen y son \textbf{iguales}.
+    \item Un límite no existe cuando hay un \textbf{salto}, cuando la función \textbf{crece sin cota} o cuando \textbf{oscila}.
+    \item Las \textbf{tablas} y los \textbf{gráficos} sirven para explorar y estimar, pero pueden engañar.
+    \item Definición formal: $\forall\,\varepsilon>0\ \exists\,\delta>0:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.
+    \item Para demostrar un límite: borrador (de la meta a $\delta$) y demostración (de $\delta$ a la meta). En funciones no lineales se acota un factor usando $\delta=\min\{\dots\}$.
+    \item El límite, cuando existe, es \textbf{único}.
+  \end{itemize}
+\end{importante}
+
+% ============================================================
+\section{Ejercicios}
+% ============================================================
+\subsection*{Básicos}
+\begin{ejercicios}
+  \item Resuelve las desigualdades y escribe el resultado como intervalo.
+\par {\color{turquesa}a)} $|x-5|<0{,}2$ \qquad {\color{turquesa}b)} $|3x-6|<9$ \qquad {\color{turquesa}c)} $0<|x+1|<0{,}5$
+  \item Estima con una tabla de valores (por ambos lados) cada límite.
+  \begin{ejercicios}
+    \item $\displaystyle\lim_{x\to 2}\frac{x^2-4}{x-2}$
+    \item $\displaystyle\lim_{x\to 0}\frac{\sqrt{x+4}-2}{x}$
+    \item $\displaystyle\lim_{x\to 0}\frac{1-\cos x}{x^2}$ \quad ($x$ en radianes)
+  \end{ejercicios}
+  \item Sea $f(x)=\begin{cases}3-x, & x<1\\ 4, & x=1\\ x^2+1, & x>1\end{cases}$. Calcula $\lim_{x\to 1^{-}}f(x)$, $\lim_{x\to 1^{+}}f(x)$, $\lim_{x\to 1}f(x)$ y $f(1)$.
+  \item Explica por qué $\displaystyle\lim_{x\to 3}\frac{x^2-9}{x-3}=6$, aunque la función no está definida en $x=3$.
+\end{ejercicios}
+
+\subsection*{Intermedios}
+\begin{ejercicios}[resume]
+  \item Encuentra el valor de $k$ para que exista $\displaystyle\lim_{x\to 2}g(x)$, si $g(x)=\begin{cases}kx+1, & x<2\\ x^2-k, & x\geq 2\end{cases}$.
+  \item Estudia los límites laterales y decide si existe el límite.
+  \begin{ejercicios}
+    \item $\displaystyle\lim_{x\to 2}\frac{|x-2|}{x-2}$
+    \item $\displaystyle\lim_{x\to -1}\lfloor x\rfloor$
+    \item $\displaystyle\lim_{x\to 0{,}5}\lfloor 2x\rfloor$
+  \end{ejercicios}
+  \item Para $\lim_{x\to 3}(4x-5)=7$ y $\varepsilon=0{,}01$, encuentra un $\delta$ que funcione. Comprueba tu respuesta con un valor de $x$.
+  \item Demuestra con la definición $\varepsilon$-$\delta$:
+  \begin{ejercicios}
+    \item $\displaystyle\lim_{x\to 2}(3x-1)=5$
+    \item $\displaystyle\lim_{x\to -1}(4-2x)=6$
+    \item $\displaystyle\lim_{x\to 5}\frac{x^2-25}{x-5}=10$
+  \end{ejercicios}
+\end{ejercicios}
+
+\subsection*{Desafío}
+\begin{ejercicios}[resume]
+  \item Demuestra que $\displaystyle\lim_{x\to 1}x^2=1$. \quad \nota{Pista: acota $|x+1|$ suponiendo $\delta\leq 1$.}
+  \item Demuestra que $\displaystyle\lim_{x\to 3}\frac{1}{x}=\frac{1}{3}$.
+  \item Demuestra que $\displaystyle\lim_{x\to 0}x\sin\!\left(\frac{1}{x}\right)=0$. \quad \nota{Pista: $\left|\sin\left(\frac{1}{x}\right)\right|\leq 1$.}
+  \item Demuestra que $\displaystyle\lim_{x\to 0}\sin\!\left(\frac{\pi}{x}\right)$ no existe, usando la negación de la definición con $\varepsilon=\frac{1}{2}$.
+\end{ejercicios}
+
+% ============================================================
+\section{Respuestas}
+% ============================================================
+\textbf{1.} a) $\left]4{,}8;\ 5{,}2\right[$ \quad b) $\left]-1;\ 5\right[$ \quad c) $\left]-1{,}5;\ -1\right[\cup\left]-1;\ -0{,}5\right[$
+
+\textbf{2.} a) $4$ \quad b) $\frac{1}{4}$ (por ejemplo, con $x=0{,}01$ se obtiene $0{,}249844$) \quad c) $\frac{1}{2}$ (con $x=0{,}1$ se obtiene $0{,}499583$)
+
+\textbf{3.} Por la izquierda $3-x\to 2$; por la derecha $x^2+1\to 2$. Luego $\lim_{x\to 1}f(x)=2$, mientras que $f(1)=4$.
+
+\textbf{4.} Para $x\neq 3$ se cumple $\frac{x^2-9}{x-3}=x+3$, que se acerca a $6$ cuando $x\to 3$. El límite no depende del valor en $x=3$.
+
+\textbf{5.} Por la izquierda $kx+1\to 2k+1$; por la derecha $x^2-k\to 4-k$. Igualando, $2k+1=4-k$, de donde $k=1$.
+
+\textbf{6.} a) Laterales $-1$ y $1$: no existe. \quad b) Laterales $-2$ y $-1$: no existe. \quad c) Laterales: si $x\to 0{,}5^{-}$, $2x\to 1^{-}$ y $\lfloor 2x\rfloor=0$; si $x\to 0{,}5^{+}$, $\lfloor 2x\rfloor=1$. No existe.
+
+\textbf{7.} $|(4x-5)-7|=4|x-3|$, así que sirve $\delta=\frac{0{,}01}{4}=0{,}0025$ (o cualquier número positivo menor). Con $x=3{,}002$: $4x-5=7{,}008$ y $|7{,}008-7|=0{,}008<0{,}01$.
+
+\textbf{8.} a) $\delta=\frac{\varepsilon}{3}$, porque $|(3x-1)-5|=3|x-2|$. \quad b) $\delta=\frac{\varepsilon}{2}$, porque $|(4-2x)-6|=2|x+1|$. \quad c) $\delta=\varepsilon$, porque para $x\neq 5$ se tiene $\left|\frac{x^2-25}{x-5}-10\right|=|x-5|$.
+
+\textbf{9.} $|x^2-1|=|x-1|\,|x+1|$. Si $\delta\leq 1$, entonces $0<x<2$ y $|x+1|<3$. Sirve $\delta=\min\left\{1,\frac{\varepsilon}{3}\right\}$.
+
+\textbf{10.} $\left|\frac{1}{x}-\frac{1}{3}\right|=\frac{|x-3|}{3|x|}$. Si $\delta\leq 1$, entonces $x>2$ y $3|x|>6$, así que $\left|\frac{1}{x}-\frac{1}{3}\right|<\frac{|x-3|}{6}$. Sirve $\delta=\min\{1,6\varepsilon\}$.
+
+\textbf{11.} Para $x\neq 0$: $\left|x\sin\left(\frac{1}{x}\right)-0\right|=|x|\left|\sin\left(\frac{1}{x}\right)\right|\leq|x|$. Sirve $\delta=\varepsilon$.
+
+\textbf{12.} Supón que el límite es $L$ y toma $\varepsilon=\frac{1}{2}$. En toda banda $0<|x|<\delta$ hay puntos de la forma $x=\frac{2}{4k+1}$, donde la función vale $1$, y puntos $x=\frac{2}{4k+3}$, donde vale $-1$. Entonces $|1-L|<\frac{1}{2}$ y $|1+L|<\frac{1}{2}$, y por la desigualdad triangular $2\leq|1-L|+|1+L|<1$, lo cual es imposible.

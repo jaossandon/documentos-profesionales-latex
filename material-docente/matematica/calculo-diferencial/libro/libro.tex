@@ -1,0 +1,56 @@
+% ============================================================
+%  Libro: Cálculo Diferencial
+%  Reúne los capítulos de libro/capitulos/ (uno por clase).
+%  Autor: Jorge Álvarez Ossandón
+% ============================================================
+\documentclass[11pt,oneside,openany]{book}
+\usepackage{profejorge-libro}
+
+\encabezadoizq{Cálculo Diferencial}
+\encabezado{\nouppercase{\leftmark}}
+\renewcommand{\chaptermark}[1]{\markboth{Capítulo \thechapter. #1}{}}
+
+\begin{document}
+
+\portadalibro{Cálculo Diferencial}
+
+\frontmatter
+\tableofcontents
+
+\chapter*{Cómo leer este libro}
+\addcontentsline{toc}{chapter}{Cómo leer este libro}
+
+Este libro está pensado para leerse a tu ritmo. Cada capítulo parte de una pregunta concreta, construye la intuición con tablas y gráficos, y recién después llega a las definiciones y demostraciones. No te saltes los ejemplos: en ellos está la mitad del aprendizaje.
+
+A lo largo del texto encontrarás cajas que siempre significan lo mismo:
+
+\begin{definicion}
+  Una definición: el significado exacto de un concepto nuevo.
+\end{definicion}
+
+\begin{teorema}
+  Un resultado que se demuestra a partir de las definiciones.
+\end{teorema}
+
+\begin{ejemplo}[título del ejemplo]
+  Un problema resuelto paso a paso.
+\end{ejemplo}
+
+\begin{ideaclave}
+  Lo que tienes que llevarte de una sección.
+\end{ideaclave}
+
+\begin{ojo}
+  Un error frecuente y cómo evitarlo.
+\end{ojo}
+
+\begin{pruebalo}
+  Una pregunta para que la respondas antes de seguir leyendo. Intenta resolverla con lápiz y papel; la respuesta viene a continuación.
+\end{pruebalo}
+
+Cada capítulo termina con un resumen y una lista de ejercicios graduados (básicos, intermedios y de desafío), con las respuestas al final del capítulo.
+
+\mainmatter
+\input{capitulos/01-limite}
+
+\end{document}

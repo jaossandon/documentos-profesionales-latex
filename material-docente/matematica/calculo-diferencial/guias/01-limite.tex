@@ -1,0 +1,254 @@
+% ============================================================
+%  Bootcamp de Cálculo Diferencial - Guía 1
+%  ¿Qué es un límite?
+%  Prof. Jorge Álvarez Ossandón
+% ============================================================
+\documentclass[11pt]{article}
+\usepackage{profejorge-libro}
+
+\encabezado{Cálculo Diferencial · Guía 1: ¿Qué es un límite?}
+
+\begin{document}
+
+\portadaguia
+  {Bootcamp de Cálculo Diferencial · Guía 1}
+  {¿Qué es un límite?}
+  {Estimar límites con tablas y gráficos, reconocer cuándo no existen y demostrarlos con la definición formal.}
+
+\begin{recuerda}
+  $\displaystyle\lim_{x\to a}f(x)=L$ significa que $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$, por ambos lados. Lo que pasa \textbf{en} $x=a$ no importa: $f(a)$ puede no existir o ser distinto de $L$.
+\end{recuerda}
+
+% ============================================================
+\section{Selección múltiple}
+% ============================================================
+\begin{ejercicios}
+  \item Si $\displaystyle\lim_{x\to 5}g(x)=-2$, ¿cuál afirmación es \textbf{siempre} verdadera?
+  \alternativas
+    {$g(5)=-2$.}
+    {$g(5)$ existe.}
+    {Para $x$ cerca de $5$, $g(x)$ está cerca de $-2$.}
+    {$g(x)=-2$ para todo $x$.}
+
+  \item Si $\displaystyle\lim_{x\to 1^{-}}f(x)=3$ y $\displaystyle\lim_{x\to 1^{+}}f(x)=-3$, entonces $\displaystyle\lim_{x\to 1}f(x)$:
+  \alternativas{es $3$.}{es $0$.}{es $-3$.}{no existe.}
+
+  \item ¿Cuál es el valor de $\displaystyle\lim_{x\to 4}\frac{x^2-16}{x-4}$?
+  \alternativas{$0$}{$4$}{$8$}{No existe, porque se divide por cero.}
+
+  \item ¿En cuál de estas funciones el límite cuando $x\to 0$ \textbf{no existe} porque la función \textbf{oscila}?
+  \alternativas
+    {$f(x)=\dfrac{1}{x^2}$}
+    {$f(x)=\sin\!\left(\dfrac{1}{x}\right)$}
+    {$f(x)=\dfrac{|x|}{x}$}
+    {$f(x)=x^2+1$}
+
+  \item En la definición formal, la condición $0<|x-a|$ se exige porque:
+  \alternativas
+    {$x$ debe ser positivo.}
+    {$\delta$ debe ser mayor que $\varepsilon$.}
+    {no interesa lo que pasa en $x=a$.}
+    {$a$ siempre es distinto de cero.}
+\end{ejercicios}
+
+% ============================================================
+\section{Estimar con una tabla}
+% ============================================================
+Completa cada tabla con la calculadora (redondea a 6 decimales) y estima el límite.
+
+\begin{ejercicios}[resume]
+  \item $\displaystyle\lim_{x\to 1}\frac{x^3-1}{x-1}$
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{c|ccc|ccc}
+      $x$ & \cizq{$0{,}9$} & \cizq{$0{,}99$} & \cizq{$0{,}999$} & \cder{$1{,}001$} & \cder{$1{,}01$} & \cder{$1{,}1$}\\\hline
+      $f(x)$ & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm}\\
+    \end{tabular}
+  \end{center}
+  Estimación: $\displaystyle\lim_{x\to 1}\frac{x^3-1}{x-1}\approx$ \rule{2cm}{0.4pt}
+
+  \item $\displaystyle\lim_{x\to 0}\frac{\sqrt{x+4}-2}{x}$
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{c|ccc|ccc}
+      $x$ & \cizq{$-0{,}1$} & \cizq{$-0{,}01$} & \cizq{$-0{,}001$} & \cder{$0{,}001$} & \cder{$0{,}01$} & \cder{$0{,}1$}\\\hline
+      $f(x)$ & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm} & \hspace{1.4cm}\\
+    \end{tabular}
+  \end{center}
+  Estimación: $\displaystyle\lim_{x\to 0}\frac{\sqrt{x+4}-2}{x}\approx$ \rule{2cm}{0.4pt} \quad ¿Qué fracción es?\ \rule{2cm}{0.4pt}
+\end{ejercicios}
+
+\begin{ojo}
+  Reemplazar directo da $\frac{0}{0}$: eso no significa que el límite sea $0$ ni que no exista. Es una indeterminación y hay que investigar.
+\end{ojo}
+
+% ============================================================
+\section{Leer el gráfico}
+% ============================================================
+\begin{ejercicios}[resume]
+  \item Observa el gráfico de $f$ y responde.
+
+  \begin{minipage}[c]{0.55\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[ejes, width=8.4cm, height=6.6cm,
+          xmin=-3.5, xmax=4.5, ymin=-1, ymax=5.8,
+          xtick={-3,-2,-1,1,2,3,4}, ytick={1,2,3,4,5}, samples=80]
+        \addplot[turquesa, line width=1.5pt, domain=-3.3:-1] {x+3};
+        \addplot[turquesa, line width=1.5pt, domain=-1:2] {x^2+1};
+        \addplot[turquesa, line width=1.5pt, domain=2:4.3] {1};
+        \node[hueco] at (axis cs:-1,2) {};
+        \node[lleno] at (axis cs:-1,0) {};
+        \node[hueco] at (axis cs:2,5) {};
+        \node[lleno] at (axis cs:2,1) {};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.4\linewidth}
+    \renewcommand{\arraystretch}{1.9}
+    \begin{tabular}{@{}l l@{}}
+      a) $\displaystyle\lim_{x\to -2}f(x)=$ & \rule{1.6cm}{0.4pt}\\
+      b) $\displaystyle\lim_{x\to -1}f(x)=$ & \rule{1.6cm}{0.4pt}\\
+      c) $f(-1)=$ & \rule{1.6cm}{0.4pt}\\
+      d) $\displaystyle\lim_{x\to 0}f(x)=$ & \rule{1.6cm}{0.4pt}\\
+      e) $\displaystyle\lim_{x\to 2^{-}}f(x)=$ & \rule{1.6cm}{0.4pt}\\
+      f) $\displaystyle\lim_{x\to 2^{+}}f(x)=$ & \rule{1.6cm}{0.4pt}\\
+      g) $\displaystyle\lim_{x\to 2}f(x)=$ & \rule{1.6cm}{0.4pt}\\
+    \end{tabular}
+  \end{minipage}
+\end{ejercicios}
+
+% ============================================================
+\section{Límites laterales}
+% ============================================================
+\begin{ejercicios}[resume]
+  \item Sea
+  $$
+    g(x)=
+    \begin{cases}
+      2x+1, & x<1\\[2pt]
+      k-x, & x\geq 1
+    \end{cases}
+  $$
+  \begin{ejercicios}
+    \item Calcula $\displaystyle\lim_{x\to 1^{-}}g(x)$.
+    \item Calcula $\displaystyle\lim_{x\to 1^{+}}g(x)$ en términos de $k$.
+    \item Encuentra el valor de $k$ para que $\displaystyle\lim_{x\to 1}g(x)$ exista.
+  \end{ejercicios}
+  \espacio[3cm]
+
+  \item Sea $h(x)=\dfrac{|x-2|}{x-2}$.
+  \begin{ejercicios}
+    \item Simplifica $h(x)$ para $x>2$ y para $x<2$.
+    \item Calcula los límites laterales en $x=2$ y decide si $\displaystyle\lim_{x\to 2}h(x)$ existe.
+  \end{ejercicios}
+  \espacio[3cm]
+\end{ejercicios}
+
+% ============================================================
+\section{¿Por qué no existe?}
+% ============================================================
+Para cada límite, indica si no existe por un \textbf{salto}, porque la función \textbf{crece sin parar} o porque \textbf{oscila}. Justifica en una línea.
+
+\begin{ejercicios}[resume]
+  \item
+  \begin{ejercicios}
+    \item $\displaystyle\lim_{x\to 3}\frac{1}{(x-3)^2}$
+    \item $\displaystyle\lim_{x\to 0}\cos\!\left(\frac{\pi}{x}\right)$
+    \item $\displaystyle\lim_{x\to 0}f(x)$, con $f(x)=\begin{cases}-1, & x<0\\ 2, & x\geq 0\end{cases}$
+  \end{ejercicios}
+  \espacio[2.5cm]
+\end{ejercicios}
+
+% ============================================================
+\section{Demostrar con la definición}
+% ============================================================
+\begin{definicion}
+  $\displaystyle\lim_{x\to a}f(x)=L$ si para todo $\varepsilon>0$ existe $\delta>0$ tal que
+  $$
+    0<|x-a|<\delta \quad\Longrightarrow\quad |f(x)-L|<\varepsilon .
+  $$
+\end{definicion}
+
+Para cada límite, haz primero el \paso{borrador} (busca $\delta$) y luego escribe la \paso{demostración}.
+
+\begin{ejercicios}[resume]
+  \item $\displaystyle\lim_{x\to 2}(3x-1)=5$
+  \espacio[3.5cm]
+  \item $\displaystyle\lim_{x\to -1}(4-2x)=6$
+  \espacio[3.5cm]
+  \item $\displaystyle\lim_{x\to 3}\frac{x^2-9}{x-3}=6$
+  \espacio[3.5cm]
+  \item \textbf{Desafío.} $\displaystyle\lim_{x\to 1}x^2=1$ \quad \nota{(Pista: acota $|x+1|$ suponiendo $\delta\leq 1$.)}
+  \espacio[4cm]
+\end{ejercicios}
+
+% ============================================================
+\newpage
+\section*{Solucionario}
+% ============================================================
+\subsection*{1. Selección múltiple}
+\begin{multicols}{5}
+  \textbf{1.} C\par
+  \textbf{2.} D\par
+  \textbf{3.} C\par
+  \textbf{4.} B\par
+  \textbf{5.} C
+\end{multicols}
+\nota{En la 1, A y B son trampas: el límite no dice nada sobre $g(5)$. En la 3, para $x\neq 4$ se cumple $\frac{x^2-16}{x-4}=x+4$, que se acerca a $8$.}
+
+\subsection*{2. Estimar con una tabla}
+\begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{c|ccc|ccc}
+    $x$ & \cizq{$0{,}9$} & \cizq{$0{,}99$} & \cizq{$0{,}999$} & \cder{$1{,}001$} & \cder{$1{,}01$} & \cder{$1{,}1$}\\\hline
+    $\frac{x^3-1}{x-1}$ & $2{,}71$ & $2{,}9701$ & $2{,}997001$ & $3{,}003001$ & $3{,}0301$ & $3{,}31$\\
+  \end{tabular}
+  \qquad $\Rightarrow$ \resultado{3}
+\end{center}
+\begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{c|ccc|ccc}
+    $x$ & \cizq{$-0{,}1$} & \cizq{$-0{,}01$} & \cizq{$-0{,}001$} & \cder{$0{,}001$} & \cder{$0{,}01$} & \cder{$0{,}1$}\\\hline
+    $\frac{\sqrt{x+4}-2}{x}$ & $0{,}251582$ & $0{,}250156$ & $0{,}250016$ & $0{,}249984$ & $0{,}249844$ & $0{,}248457$\\
+  \end{tabular}
+  \qquad $\Rightarrow$ \resultado{\tfrac{1}{4}}
+\end{center}
+
+\subsection*{3. Leer el gráfico}
+a) $2$ \quad b) $2$ \quad c) $0$ \quad d) $1$ \quad e) $5$ \quad f) $1$ \quad g) no existe (laterales $5\neq 1$).
+
+\nota{En $x=-1$ el límite existe y vale $2$ aunque $f(-1)=0$: el punto lleno está fuera del camino de la curva.}
+
+\subsection*{4. Límites laterales}
+\textbf{9.} a) $\displaystyle\lim_{x\to 1^{-}}(2x+1)=3$. \quad b) $\displaystyle\lim_{x\to 1^{+}}(k-x)=k-1$. \quad c) $k-1=3\Rightarrow$ \resultado{k=4}
+
+\textbf{10.} Si $x>2$: $h(x)=\frac{x-2}{x-2}=1$. Si $x<2$: $h(x)=\frac{-(x-2)}{x-2}=-1$. Laterales $-1\neq 1$: el límite \textbf{no existe}.
+
+\subsection*{5. ¿Por qué no existe?}
+\textbf{11.} a) Crece sin parar: el denominador es positivo y tiende a $0$. \quad
+b) Oscila: $\cos(\pi/x)$ toma infinitas veces los valores $1$ y $-1$ cerca de $0$. \quad
+c) Salto: laterales $-1$ y $2$.
+
+\subsection*{6. Demostrar con la definición}
+\textbf{12.} Borrador: $|(3x-1)-5|=|3x-6|=3|x-2|<\varepsilon\iff|x-2|<\frac{\varepsilon}{3}$. Sea $\varepsilon>0$ y $\delta=\frac{\varepsilon}{3}$. Si $0<|x-2|<\delta$:
+$$
+  |(3x-1)-5| = 3|x-2| < 3\cdot\frac{\varepsilon}{3} = \varepsilon \qquad\blacksquare
+$$
+
+\textbf{13.} Borrador: $|(4-2x)-6|=|-2x-2|=2|x+1|<\varepsilon\iff|x+1|<\frac{\varepsilon}{2}$. Sea $\varepsilon>0$ y $\delta=\frac{\varepsilon}{2}$. Si $0<|x+1|<\delta$:
+$$
+  |(4-2x)-6| = 2|x+1| < 2\cdot\frac{\varepsilon}{2} = \varepsilon \qquad\blacksquare
+$$
+
+\textbf{14.} Como $x\neq 3$: $\frac{x^2-9}{x-3}=x+3$. Sea $\varepsilon>0$ y $\delta=\varepsilon$. Si $0<|x-3|<\delta$:
+$$
+  \left|\frac{x^2-9}{x-3}-6\right| = |x-3| < \delta = \varepsilon \qquad\blacksquare
+$$
+
+\textbf{15.} $|x^2-1|=|x-1|\cdot|x+1|$. Si $\delta\leq 1$, entonces $|x-1|<1$, o sea $0<x<2$, y así $|x+1|<3$. Sea $\varepsilon>0$ y $\delta=\min\left\{1,\frac{\varepsilon}{3}\right\}$. Si $0<|x-1|<\delta$:
+$$
+  |x^2-1| = |x-1|\cdot|x+1| < \frac{\varepsilon}{3}\cdot 3 = \varepsilon \qquad\blacksquare
+$$
+
+\end{document}

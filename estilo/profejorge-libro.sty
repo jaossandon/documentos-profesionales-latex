@@ -1,0 +1,131 @@
+% ============================================================
+%  profejorge-libro.sty
+%  Estilo de "El profe Jorge" para documentos en papel:
+%  guías de ejercicios (article) y libros (book).
+%  Uso:
+%    \usepackage{profejorge-libro}
+%    \encabezado{texto a la derecha del encabezado}
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{profejorge-libro}[2026/12/19 Documentos El profe Jorge]
+
+\RequirePackage{profejorge}
+
+% ---------- Página y tipografía ----------
+\RequirePackage[a4paper,top=2.6cm,bottom=2.4cm,left=2.3cm,right=2.3cm,headheight=14pt]{geometry}
+\RequirePackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault} % texto sin serifas, como las presentaciones
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\RequirePackage{enumitem}
+\setlist{itemsep=3pt,topsep=4pt}
+\RequirePackage{multicol}
+
+% ---------- Encabezado y pie ----------
+\newcommand{\encabezadotexto}{}
+\newcommand{\encabezado}[1]{\renewcommand{\encabezadotexto}{#1}}
+\newcommand{\encabezadoizqtexto}{El profe Jorge}
+\newcommand{\encabezadoizq}[1]{\renewcommand{\encabezadoizqtexto}{#1}}
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{verdeosc}\small\bfseries\encabezadoizqtexto}
+\fancyhead[R]{\color{gris}\small\encabezadotexto}
+\fancyfoot[C]{\color{verdeosc}\small\thepage}
+\renewcommand{\headrule}{{\color{lima}\hrule height 1.2pt}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{verdeosc}\small\thepage}\renewcommand{\headrule}{}}
+
+% ---------- Títulos ----------
+\RequirePackage[explicit]{titlesec}
+\titleformat{\section}
+  {\color{verdeosc}\Large\bfseries}
+  {}{0pt}
+  {\colorbox{verdeosc}{\color{white}\strut\,\thesection\,}\hspace{8pt}#1}
+  [{\color{lima}\titlerule[1.2pt]}]
+\titleformat{name=\section,numberless}
+  {\color{verdeosc}\Large\bfseries}{}{0pt}{#1}[{\color{lima}\titlerule[1.2pt]}]
+\titleformat{\subsection}
+  {\color{verde}\large\bfseries}{\thesubsection}{8pt}{#1}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\@ifundefined{chapter}{}{%
+  \titleformat{\chapter}[display]
+    {\color{verdeosc}\bfseries}
+    {\color{turquesa}\large Capítulo \thechapter}
+    {4pt}
+    {\Huge #1}
+    [\vspace{4pt}{\color{lima}\titlerule[2pt]}]
+  \titlespacing*{\chapter}{0pt}{0pt}{24pt}
+}
+
+% ---------- Nombres en español ----------
+\addto\captionsspanish{\renewcommand{\contentsname}{Índice}}
+
+% ---------- Enlaces ----------
+\RequirePackage[hidelinks]{hyperref}
+
+% ============================================================
+% PORTADA DE GUÍA
+% \portadaguia{curso}{título}{objetivo}
+% ============================================================
+\newcommand{\portadaguia}[3]{%
+  \thispagestyle{plain}
+  \begin{tcolorbox}[enhanced,colback=verdeosc,colframe=verdeosc,arc=3pt,
+      left=10pt,right=10pt,top=8pt,bottom=8pt]
+    {\color{limaclaro}\small #1}\par\vspace{2pt}
+    {\color{white}\LARGE\bfseries #2}\par\vspace{4pt}
+    {\color{white}\small Prof. Jorge Álvarez Ossandón}
+  \end{tcolorbox}
+  \vspace{2pt}
+  \begin{tcolorbox}[enhanced,colback=limaclaro!35!white,colframe=limaclaro!35!white,
+      arc=2pt,left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\small]
+    {\color{verdeosc}\textbf{Objetivo:} \itshape #3}
+  \end{tcolorbox}
+  \vspace{2pt}
+  {\color{verdeosc}\small
+  \textbf{Nombre:} \rule{7.2cm}{0.4pt}\hfill
+  \textbf{Curso:} \rule{2.2cm}{0.4pt}\hfill
+  \textbf{Fecha:} \rule{2.4cm}{0.4pt}}
+  \vspace{6pt}
+}
+
+% ============================================================
+% PORTADA DE LIBRO
+% \portadalibro{título}
+% ============================================================
+\newcommand{\portadalibro}[1]{%
+  \begin{titlepage}
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[verdeosc] (current page.north west) rectangle ([yshift=-0.55\paperheight]current page.north east);
+      \fill[lima] ([yshift=-0.55\paperheight]current page.north west) rectangle ([yshift=-0.55\paperheight-6pt]current page.north east);
+      \node[anchor=south west,text width=0.8\paperwidth,align=left] at ([xshift=0.1\paperwidth,yshift=-0.5\paperheight]current page.north west)
+        {\color{white}\fontsize{44}{52}\selectfont\bfseries #1};
+      \node[anchor=north west,text=verdeosc] at ([xshift=0.1\paperwidth,yshift=-0.6\paperheight]current page.north west)
+        {\LARGE Jorge Álvarez Ossandón};
+    \end{tikzpicture}
+  \end{titlepage}
+}
+
+% ---------- Teoremas y demostraciones ----------
+\newtcolorbox{teorema}[1][]{caja={verde}{\icono{verde}{T}\ Teorema#1}}
+\newtcolorbox{propiedades}[1][]{caja={turquesa}{\icono{turquesa}{P}\ Propiedades#1}}
+\newenvironment{demostracion}
+  {\par\noindent{\color{verde}\bfseries Demostración.}\ }
+  {\hfill$\blacksquare$\par\medskip}
+
+% ---------- Ejercicios ----------
+% Lista numerada 1., 2., ... con número en color; incisos a), b), ...
+\newlist{ejercicios}{enumerate}{2}
+\setlist[ejercicios,1]{label={\color{verde}\bfseries\arabic*.},leftmargin=*,itemsep=8pt}
+\setlist[ejercicios,2]{label={\color{turquesa}\alph*)},itemsep=4pt}
+% Alternativas de selección múltiple en 2 columnas: \alternativas{A}{B}{C}{D}
+\newcommand{\alternativas}[4]{%
+  \par\begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}
+    A) #1 & B) #2\\[3pt]
+    C) #3 & D) #4
+  \end{tabular}}
+% Espacio para responder
+\newcommand{\espacio}[1][2.5cm]{\par\vspace{#1}}
+
+\endinput
