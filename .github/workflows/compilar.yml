@@ -1,0 +1,45 @@
+# ============================================================
+#  Compila todos los documentos del repo en cada push.
+#  Si un .tex no compila, el check queda en rojo.
+# ============================================================
+name: Compilar LaTeX
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-extra texlive-lang-spanish texlive-pictures \
+            texlive-fonts-recommended latexmk
+
+      - name: Compilar presentaciones, guías y libros
+        shell: bash
+        run: |
+          set -e
+          for f in material-docente/*/*/presentaciones/*.tex \
+                   material-docente/*/*/guias/*.tex \
+                   material-docente/*/*/libro/libro.tex; do
+            [ -f "$f" ] || continue
+            echo "::group::$f"
+            (cd "$(dirname "$f")" && latexmk -r "$GITHUB_WORKSPACE/latexmkrc" \
+              -interaction=nonstopmode -halt-on-error "$(basename "$f")")
+            echo "::endgroup::"
+          done
+
+      - name: Guardar los PDF compilados
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf
+          path: material-docente/**/*.pdf

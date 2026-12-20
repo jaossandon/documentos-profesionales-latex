@@ -12,6 +12,7 @@ Repositorio de documentos escritos en LaTeX: material docente (presentaciones, g
 | Cajas con `tcolorbox` (definición, ejemplo resuelto, error común, pruébalo tú) | presentaciones de `material-docente/` |
 | Animación por capas en Beamer (`\uncover`, `\only`, overlays) | presentaciones de `material-docente/` |
 | Compilación reproducible con `latexmk`: configuración única para todo el repo y auxiliares separados en `build/` | [`latexmkrc`](latexmkrc) |
+| Integración continua con GitHub Actions: cada push compila todos los documentos y publica los PDF | [`.github/workflows/compilar.yml`](.github/workflows/compilar.yml) |
 
 ## Material docente
 
@@ -27,6 +28,7 @@ Ordenado por área y tema. Dentro de cada tema, los documentos se separan por ti
 
 ```text
 documentos-profesionales-latex/
+├── .github/workflows/         compilación automática en cada push
 ├── latexmkrc                  configuración de compilación del repo
 ├── estilo/                    paquetes y tema propios + logo
 │   ├── profejorge.sty
